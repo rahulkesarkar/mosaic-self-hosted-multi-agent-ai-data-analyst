@@ -1,0 +1,46 @@
+\set ON_ERROR_STOP on
+
+-- Run through scripts/create_analytics_reader.sh from the repository root.
+-- The script exports ANALYTICS_READER_PASSWORD from the private local .env.
+-- The password is read from the process environment by psql; it is not placed
+-- in the SQL file, shell command line, agent prompt or repository.
+
+\getenv reader_password ANALYTICS_READER_PASSWORD
+
+DO $role_guard$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'analytics_reader') THEN
+        RAISE EXCEPTION
+            'Role analytics_reader already exists. Refusing to reuse an unverified role; inspect and reconcile it explicitly.';
+    END IF;
+END
+$role_guard$;
+
+SELECT format(
+    'CREATE ROLE analytics_reader WITH LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS',
+    :'reader_password'
+)
+\gexec
+
+-- Remove default PUBLIC access and grant only the intended read path.
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+REVOKE TEMPORARY ON DATABASE analyst_db FROM PUBLIC;
+REVOKE ALL ON SCHEMA business, analytics FROM PUBLIC;
+REVOKE ALL ON ALL TABLES IN SCHEMA business, analytics FROM PUBLIC;
+
+GRANT CONNECT ON DATABASE analyst_db TO analytics_reader;
+GRANT USAGE ON SCHEMA business, analytics TO analytics_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA business, analytics TO analytics_reader;
+
+-- Future tables created by analyst_admin in these schemas remain readable.
+ALTER DEFAULT PRIVILEGES FOR ROLE analyst_admin IN SCHEMA business
+    GRANT SELECT ON TABLES TO analytics_reader;
+ALTER DEFAULT PRIVILEGES FOR ROLE analyst_admin IN SCHEMA analytics
+    GRANT SELECT ON TABLES TO analytics_reader;
+
+-- Convenience defaults only; database grants remain the authorization boundary.
+ALTER ROLE analytics_reader SET search_path = business, analytics, pg_catalog;
+ALTER ROLE analytics_reader SET default_transaction_read_only = on;
+ALTER ROLE analytics_reader SET statement_timeout = '30s';
+ALTER ROLE analytics_reader SET lock_timeout = '2s';
+ALTER ROLE analytics_reader SET idle_in_transaction_session_timeout = '15s';

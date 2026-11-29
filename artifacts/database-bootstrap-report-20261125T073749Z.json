@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-11-25T07:37:49.632645+00:00",
+  "data_deletion_performed": false,
+  "database_row_counts": null,
+  "error": "Bootstrap stopped at 'Start PostgreSQL container'. The database may now contain partial state. Do not rerun this controller and do not delete the Docker volume; share this report.",
+  "operation": "initial_local_postgresql_bootstrap",
+  "project": "/Users/tejalkesarkar/projects/multi-agent-ai-data-analyst",
+  "runtime": {
+    "compose_services": [
+      "db"
+    ],
+    "database_image": "pgvector/pgvector:0.8.7-pg18-bookworm",
+    "docker_client": "available",
+    "docker_context": "colima",
+    "docker_cpus": 2,
+    "docker_engine_version": "29.5.2",
+    "docker_memory_bytes": 2053578752,
+    "existing_named_volumes": 0,
+    "existing_project_containers": 0
+  },
+  "status": "partial_failure_preserve_database_state",
+  "steps": [
+    {
+      "detail": "",
+      "name": "Ruff lint",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Ruff formatting",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Automated tests",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 1",
+      "name": "Start PostgreSQL container",
+      "seconds": 0.2828438750002533,
+      "status": "failed"
+    }
+  ],
+  "volume_removal_performed": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "database": "analyst_db",
+  "pgvector_version": "0.8.7",
+  "embedding_model": "nomic-embed-text:v1.5",
+  "embedding_dimensions": 768,
+  "documents_table": "knowledge.documents",
+  "chunks_table": "knowledge.chunks",
+  "reader": "analytics_reader",
+  "ingester": "knowledge_ingester",
+  "reader_write_privileges": false,
+  "ingester_business_schema_access": false,
+  "temporary_write_probe_committed": false,
+  "business_schema_modified": false,
+  "backup_directory": "/Users/tejalkesarkar/Library/Application Support/multi-agent-ai-data-analyst/backups/rag-foundation-20261125T083924Z"
+}

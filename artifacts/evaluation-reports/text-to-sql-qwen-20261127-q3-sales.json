@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "order_items",
+        "orders"
+      ],
+      "case_id": "T2SQL-005",
+      "category": "financial_aggregation",
+      "columns_match": true,
+      "database_execution_ms": 34.04,
+      "difficulty": "medium",
+      "elapsed_ms": 34.04,
+      "error_type": null,
+      "executed_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ) LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 156.146,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';"
+          },
+          "elapsed_ms": 124.364,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 104.95,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';"
+          },
+          "elapsed_ms": 61.482,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2966.269,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3366.084,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3106.928,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9789.25,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3331.611,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 8382.307,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3234.691,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10660.723,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3072.233,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7591.613,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3435.222,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9196.057,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3069.006,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11112.643,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2859.08,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7678.741,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3428.365,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';",
+      "model_inference_ms": 96280.823,
+      "observed_columns": [
+        "q3_net_merchandise_sales_usd"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "q3_net_merchandise_sales_usd": "1105289.11"
+        }
+      ],
+      "passed": true,
+      "question": "What was Net Merchandise Sales (USD) in Q3 2026?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 124.364,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';"
+        },
+        {
+          "elapsed_ms": 61.482,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00';",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 97030.476,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    }
+  ],
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_execution_reused_for_scoring": true,
+    "dataset_seed": 20261125,
+    "discovered_mcp_tools": [
+      "analyze_sales_decline",
+      "execute_readonly_sql",
+      "search_business_knowledge"
+    ],
+    "evaluation_scope": "selected_cases_or_pilot",
+    "evaluation_type": "qwen_generated_sql",
+    "expected_rows_exposed_to_model": false,
+    "generated_at_utc": "2026-11-27T09:02:46.503688+00:00",
+    "generator_version": "0.1.0",
+    "gold_sql_exposed_to_model": false,
+    "model_name": "qwen3.5:2b-q4_K_M",
+    "model_provider": "local_ollama",
+    "selected_case_ids": [
+      "T2SQL-005"
+    ],
+    "workflow": "LangGraph -> MCP stdio -> PostgreSQL"
+  },
+  "summary": {
+    "correct_results": 1,
+    "execution_success_rate": 1.0,
+    "execution_successes": 1,
+    "mcp_tool_call_count": 4,
+    "mcp_tool_call_counts": {
+      "execute_readonly_sql": 2,
+      "search_business_knowledge": 2
+    },
+    "mean_database_execution_ms": 34.04,
+    "mean_model_inference_call_ms": 5663.578,
+    "mean_model_inference_ms_per_case": 96280.823,
+    "mean_workflow_ms": 97030.476,
+    "model_call_count": 17,
+    "model_role_counts": {
+      "business_analyst": 2,
+      "planner": 1,
+      "schema_researcher": 2,
+      "sql_specialist": 2,
+      "supervisor": 9,
+      "verification_agent": 1
+    },
+    "pass_rate": 1.0,
+    "passed_cases": 1,
+    "result_accuracy": 1.0,
+    "result_accuracy_among_successful_executions": 1.0,
+    "sql_execution_attempts": 2,
+    "sql_generated_cases": 1,
+    "sql_generation_rate": 1.0,
+    "sql_tool_invocation_cases": 1,
+    "sql_tool_invocation_rate": 1.0,
+    "sql_validation_rejected_attempts": 0,
+    "sql_validation_rejections": 0,
+    "successful_sql_attempts": 2,
+    "table_scope_accuracy": 1.0,
+    "table_scope_matches": 1,
+    "total_cases": 1,
+    "value_level_pass_rate": 1.0,
+    "value_level_passed_cases": 1,
+    "value_match_by_position_accuracy": 1.0,
+    "value_matches_by_position": 1,
+    "workflow_completed_cases": 1,
+    "workflow_completion_rate": 1.0,
+    "workflow_success_rate": 1.0,
+    "workflow_successes": 1
+  }
+}

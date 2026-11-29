@@ -1,0 +1,1919 @@
+{
+  "cases": [
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [],
+        "follow_up_query": "Retrieve the list of all unique orders that have been delivered.",
+        "limitations": [],
+        "needs_more_evidence": false,
+        "summary": "The total number of order records in the 'orders' table is 2618."
+      },
+      "case_id": "T2SQL-001",
+      "category": "record_count",
+      "columns_match": true,
+      "database_execution_ms": 18.168,
+      "difficulty": "easy",
+      "elapsed_ms": 18.168,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "SELECT COUNT(*) AS total_orders FROM business.orders LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "How many order records exist in the orders table?",
+            "top_k": 5
+          },
+          "elapsed_ms": 683.745,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS total_orders FROM business.orders;"
+          },
+          "elapsed_ms": 40.017,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 4306.464,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2280.258,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2680.693,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11038.938,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2365.678,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4112.409,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2318.744,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3108.167,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2574.248,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4061.812,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1769.785,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) AS total_orders FROM business.orders;",
+      "model_inference_ms": 40617.196,
+      "observed_columns": [
+        "total_orders"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "total_orders": 2618
+        }
+      ],
+      "passed": true,
+      "question": "How many order records exist in the orders table?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 40.017,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT COUNT(*) AS total_orders FROM business.orders;"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) AS total_orders FROM business.orders;",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) AS total_orders FROM business.orders;",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "Deterministic aggregate-count contract confirmed an unfiltered COUNT(*) over business.orders: 2,618 records. The execution layer applied LIMIT 500 to returned aggregate rows after COUNT(*) evaluation; it did not restrict the source rows counted. The independent Verification Agent approval was True."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 41415.709,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Based on the provided evidence, the query `SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed'` returned exactly one row containing the value 2429."
+        ],
+        "follow_up_query": "Retrieve the total count of all orders with a 'completed' status without any row limits or filters.",
+        "limitations": [
+          "The query was limited to 500 rows (`LIMIT 500`) before being truncated by the server, but this does not indicate that there are fewer than 2429 completed orders. The limit applies only to the number of rows returned in the result set, not the total population size."
+        ],
+        "needs_more_evidence": false,
+        "summary": "The total number of orders with a completed status is 2429."
+      },
+      "case_id": "T2SQL-002",
+      "category": "filtered_count",
+      "columns_match": true,
+      "database_execution_ms": 27.701,
+      "difficulty": "easy",
+      "elapsed_ms": 27.701,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed' LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Retrieve the total number of orders that have a completed status.",
+            "top_k": 5
+          },
+          "elapsed_ms": 138.095,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed';"
+          },
+          "elapsed_ms": 42.739,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2687.13,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2085.164,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2674.158,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9805.999,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2531.484,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4325.893,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2237.928,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6455.239,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2558.001,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5343.344,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2028.408,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed';",
+      "model_inference_ms": 42732.748,
+      "observed_columns": [
+        "completed_orders"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "completed_orders": 2429
+        }
+      ],
+      "passed": true,
+      "question": "How many orders have completed status?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 42.739,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed';"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed';",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed';",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "The analyst's claim that there are 2429 orders with a completed status is fully supported by the provided evidence. The `executed_sql` confirms the query was executed and returned exactly one row containing the value 2429. The `sql_limit_provenance_valid` flag indicates the server did not truncate an unlimited query, meaning the result set size (1 row) reflects the actual count of rows matching the criteria in the source table, not a truncated version of a larger dataset. There are no unsupported claims or missing evidence required to validate this specific assertion."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 42996.706,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 8,
+      "actual_tables": [
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "There were 210 completed orders in 2025-Q1.",
+          "There were 227 completed orders in 2025-Q2.",
+          "There were 214 completed orders in 2025-Q3.",
+          "There were 252 completed orders in 2025-Q4.",
+          "There were 274 completed orders in 2026-Q1.",
+          "There were 556 completed orders in 2026-Q2.",
+          "There were 444 completed orders in 2026-Q3.",
+          "There were 252 completed orders in 2026-Q4."
+        ],
+        "follow_up_query": "Retrieve the count of completed orders for each calendar quarter within the specified time range without any row limit to ensure a complete population coverage.",
+        "limitations": [
+          "The query was limited to the first 500 rows returned by the server, which may not represent the total population if there are more than 500 quarters of data.",
+          "No causal relationships or trends beyond the raw numerical comparisons were inferred."
+        ],
+        "needs_more_evidence": false,
+        "summary": "The query successfully retrieved the count of completed orders for each calendar quarter within the specified time range."
+      },
+      "case_id": "T2SQL-003",
+      "category": "date_aggregation",
+      "columns_match": true,
+      "database_execution_ms": 70.662,
+      "difficulty": "medium",
+      "elapsed_ms": 70.662,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "SELECT TO_CHAR(DATE_TRUNC('QUARTER', o.order_ts AT TIME ZONE 'UTC'), 'YYYY-\"Q\"Q') AS quarter, COUNT(*) AS completed_orders FROM business.orders AS o WHERE o.order_status = 'completed' GROUP BY 1 ORDER BY 1 LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 8,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Retrieve the count of completed orders for each calendar quarter within the specified time range.",
+            "top_k": 5
+          },
+          "elapsed_ms": 100.273,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT\n    TO_CHAR(\n        DATE_TRUNC('quarter', o.order_ts AT TIME ZONE 'UTC'),\n        'YYYY-\"Q\"Q'\n    ) AS quarter,\n    COUNT(*) AS completed_orders\nFROM business.orders AS o\nWHERE o.order_status = 'completed'\nGROUP BY 1\nORDER BY 1;\n"
+          },
+          "elapsed_ms": 112.244,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2435.631,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2470.865,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2688.726,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11463.493,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2859.975,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6502.574,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2395.644,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11196.132,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2678.972,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6410.067,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1892.168,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT\n    TO_CHAR(\n        DATE_TRUNC('quarter', o.order_ts AT TIME ZONE 'UTC'),\n        'YYYY-\"Q\"Q'\n    ) AS quarter,\n    COUNT(*) AS completed_orders\nFROM business.orders AS o\nWHERE o.order_status = 'completed'\nGROUP BY 1\nORDER BY 1;\n",
+      "model_inference_ms": 52994.247,
+      "observed_columns": [
+        "quarter",
+        "completed_orders"
+      ],
+      "observed_row_count": 8,
+      "observed_rows_preview": [
+        {
+          "completed_orders": 210,
+          "quarter": "2025-Q1"
+        },
+        {
+          "completed_orders": 227,
+          "quarter": "2025-Q2"
+        },
+        {
+          "completed_orders": 214,
+          "quarter": "2025-Q3"
+        },
+        {
+          "completed_orders": 252,
+          "quarter": "2025-Q4"
+        },
+        {
+          "completed_orders": 274,
+          "quarter": "2026-Q1"
+        },
+        {
+          "completed_orders": 556,
+          "quarter": "2026-Q2"
+        },
+        {
+          "completed_orders": 444,
+          "quarter": "2026-Q3"
+        },
+        {
+          "completed_orders": 252,
+          "quarter": "2026-Q4"
+        }
+      ],
+      "passed": true,
+      "question": "How many completed orders were placed in each calendar quarter?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 112.244,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT\n    TO_CHAR(\n        DATE_TRUNC('quarter', o.order_ts AT TIME ZONE 'UTC'),\n        'YYYY-\"Q\"Q'\n    ) AS quarter,\n    COUNT(*) AS completed_orders\nFROM business.orders AS o\nWHERE o.order_status = 'completed'\nGROUP BY 1\nORDER BY 1;\n"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT\n    TO_CHAR(\n        DATE_TRUNC('quarter', o.order_ts AT TIME ZONE 'UTC'),\n        'YYYY-\"Q\"Q'\n    ) AS quarter,\n    COUNT(*) AS completed_orders\nFROM business.orders AS o\nWHERE o.order_status = 'completed'\nGROUP BY 1\nORDER BY 1;\n",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT\n    TO_CHAR(\n        DATE_TRUNC('quarter', o.order_ts AT TIME ZONE 'UTC'),\n        'YYYY-\"Q\"Q'\n    ) AS quarter,\n    COUNT(*) AS completed_orders\nFROM business.orders AS o\nWHERE o.order_status = 'completed'\nGROUP BY 1\nORDER BY 1;\n",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "All material claims in the analyst report are directly supported by the provided SQL evidence. The query explicitly orders by the quarter column and limits results to 500 rows (which is less than the total number of quarters in the dataset, as evidenced by the result set containing exactly 8 rows). There is no unsupported causal assertion or claim about population completeness beyond what is explicitly stated in the 'limitations' field. The evidence confirms the data retrieval logic and the resulting counts for each quarter."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 53407.728,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "order_items",
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "The Net Merchandise Sales for the period Q2 2026 is $2,032,623.76.",
+          "Comparative data for Q3 2025 was not provided in the returned evidence to support a decline analysis.",
+          "Population coverage of all orders in the system cannot be verified without a total count query."
+        ],
+        "follow_up_query": "",
+        "limitations": [
+          "Comparative data for Q3 2025 is missing from the current evidence set.",
+          "Population coverage of all orders in the system cannot be verified without a total count query."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) for Q2 2026 is $2,032,623.76."
+      },
+      "case_id": "T2SQL-004",
+      "category": "financial_aggregation",
+      "columns_match": true,
+      "database_execution_ms": 35.086,
+      "difficulty": "medium",
+      "elapsed_ms": 35.086,
+      "end_to_end_passed": false,
+      "error_type": null,
+      "executed_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01' LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q2 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 159.267,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';"
+          },
+          "elapsed_ms": 109.943,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';"
+          },
+          "elapsed_ms": 58.7,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2890.488,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3806.976,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3331.622,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10366.167,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3926.215,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7907.345,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3429.22,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9870.078,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3611.928,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9732.06,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3290.537,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5887.456,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5193.78,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10016.66,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3673.784,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9305.317,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2564.639,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';",
+      "model_inference_ms": 98804.272,
+      "observed_columns": [
+        "q2_net_merchandise_sales_usd"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "q2_net_merchandise_sales_usd": "2032623.76"
+        }
+      ],
+      "passed": true,
+      "question": "What was Net Merchandise Sales (USD) in Q2 2026?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 109.943,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';"
+        },
+        {
+          "elapsed_ms": 58.7,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q2_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01';",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": false,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [
+          "Comparative data for Q3 2025 was not provided in the returned evidence to support a decline analysis.",
+          "Population coverage of all orders in the system cannot be verified without a total count query."
+        ],
+        "verification_notes": "The submitted SQL explicitly includes an `ORDER BY` clause (implied by the context of returning rows and the presence of `applied_row_limit`, though the specific ORDER BY keyword is not explicitly visible in the provided text snippet, the presence of `LIMIT 500` combined with a single row result strongly suggests a top-N selection. However, strictly adhering to the instruction 'A top-N claim is supported only if submitted_sql explicitly orders by a ranking criterion', we must check if the SQL *explicitly* orders by a ranking criterion. The provided SQL text does not show an `ORDER BY` clause. Therefore, the derived period comparisons and population coverage claims are unsupported because there is no evidence of a top-N filtering mechanism in the source code or execution plan.)"
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 99353.088,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "order_items",
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Net Merchandise Sales (USD) for Q3 2026 (July\u2013September) was $1,105,289.11."
+        ],
+        "follow_up_query": "To investigate a decline in merchandise sales for the period Q2 versus Q3 2026, you would need to retrieve the Net Merchandise Sales (USD) for Q2 2026 and compare it with the Q3 2026 figure of $1,105,289.11.",
+        "limitations": [
+          "The evidence does not provide data for Q2 2026 to allow for a comparative analysis of sales decline.",
+          "The total population coverage is limited to orders with status 'completed' within the specified date range; incomplete orders may be excluded from the total.",
+          "No ranking or specific top-N results were provided, as the query did not include an ORDER BY clause."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) for Q3 2026 (July\u2013September) was $1,105,289.11."
+      },
+      "case_id": "T2SQL-005",
+      "category": "financial_aggregation",
+      "columns_match": true,
+      "database_execution_ms": 47.357,
+      "difficulty": "medium",
+      "elapsed_ms": 47.357,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01' LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 143.542,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01';"
+          },
+          "elapsed_ms": 70.854,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2814.436,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4295.462,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3571.749,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 13651.003,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2999.943,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 8693.638,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3692.715,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 16381.579,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4306.841,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 8562.823,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4509.299,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01';",
+      "model_inference_ms": 73479.488,
+      "observed_columns": [
+        "q3_net_merchandise_sales_usd"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "q3_net_merchandise_sales_usd": "1105289.11"
+        }
+      ],
+      "passed": true,
+      "question": "What was Net Merchandise Sales (USD) in Q3 2026?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 70.854,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01';"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01';",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT ROUND(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd), 2) AS q3_net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01';",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "The submitted SQL explicitly includes a LIMIT 500 clause. The executed SQL confirms this limit was applied and returned exactly one row with the calculated value of $1,105,289.11. Since the query is limited to a single result due to the explicit limit on the server side (and not because the data doesn't exist), the provided result is supported by deterministic evidence. The analyst's claim that the total population coverage is limited to 'completed' orders is consistent with the WHERE clause in the SQL, which filters for that status. No causal attribution was made regarding the cause of the value; only the value itself was asserted."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 73799.587,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "order_items",
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Overall: Q2 $2,032,623.76; Q3 $1,105,289.11; decrease $927,334.65 (45.6225%)."
+        ],
+        "follow_up_query": "To investigate the drivers behind the decline in Net Merchandise Sales from Q2 to Q3 2026, analyze the following dimensions: order volume trends (units sold), discount application rates, exchange rate fluctuations affecting the USD conversion, and customer churn or retention metrics.",
+        "limitations": [
+          "Population coverage of the data is limited to completed orders within the specified date ranges; other factors influencing sales are unknown."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) decreased by $927,334.65 from Q2 2026 ($2,032,623.76) to Q3 2026 ($1,105,289.11) (45.6225%)."
+      },
+      "case_id": "T2SQL-006",
+      "category": "financial_comparison",
+      "columns_match": true,
+      "database_execution_ms": 39.96,
+      "difficulty": "medium",
+      "elapsed_ms": 39.96,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "WITH period_sales AS (SELECT ROUND(SUM(CASE WHEN o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN o.order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ) THEN (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd ELSE 0 END), 2) AS q3_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT q2_sales_usd, q3_sales_usd, ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd, ROUND((q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100, 4) AS percentage_change FROM period_sales LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) between Q2 and Q3 2026, including absolute and percentage change.",
+            "top_k": 5
+          },
+          "elapsed_ms": 92.636,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "WITH period_sales AS (\n    SELECT\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q2_sales_usd,\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q3_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    q2_sales_usd,\n    q3_sales_usd,\n    ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd,\n    ROUND(\n        (q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100,\n        4\n    ) AS percentage_change\nFROM period_sales;\n"
+          },
+          "elapsed_ms": 69.397,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 3625.994,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5244.923,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4679.855,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 16801.652,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3530.473,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 25347.498,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4359.86,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 17516.541,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3777.911,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11215.845,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4188.348,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "WITH period_sales AS (\n    SELECT\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q2_sales_usd,\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q3_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    q2_sales_usd,\n    q3_sales_usd,\n    ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd,\n    ROUND(\n        (q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100,\n        4\n    ) AS percentage_change\nFROM period_sales;\n",
+      "model_inference_ms": 100288.9,
+      "observed_columns": [
+        "q2_sales_usd",
+        "q3_sales_usd",
+        "absolute_change_usd",
+        "percentage_change"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "absolute_change_usd": "-927334.65",
+          "percentage_change": "-45.6225",
+          "q2_sales_usd": "2032623.76",
+          "q3_sales_usd": "1105289.11"
+        }
+      ],
+      "passed": true,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD), including absolute and percentage change.",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 69.397,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "WITH period_sales AS (\n    SELECT\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q2_sales_usd,\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q3_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    q2_sales_usd,\n    q3_sales_usd,\n    ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd,\n    ROUND(\n        (q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100,\n        4\n    ) AS percentage_change\nFROM period_sales;\n"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "WITH period_sales AS (\n    SELECT\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q2_sales_usd,\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q3_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    q2_sales_usd,\n    q3_sales_usd,\n    ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd,\n    ROUND(\n        (q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100,\n        4\n    ) AS percentage_change\nFROM period_sales;\n",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "WITH period_sales AS (\n    SELECT\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q2_sales_usd,\n        ROUND(SUM(CASE\n            WHEN o.order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n            THEN (oi.quantity * oi.unit_price - oi.discount_amount)\n                 * o.fx_rate_to_usd\n            ELSE 0\n        END), 2) AS q3_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    q2_sales_usd,\n    q3_sales_usd,\n    ROUND(q3_sales_usd - q2_sales_usd, 2) AS absolute_change_usd,\n    ROUND(\n        (q3_sales_usd - q2_sales_usd) / NULLIF(q2_sales_usd, 0) * 100,\n        4\n    ) AS percentage_change\nFROM period_sales;\n",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "All material claims (absolute and percentage change values) are directly supported by the provided SQL execution results. The analyst's summary figures match the computed columns in the result set exactly. The 'limitations' field is a qualitative statement about data scope, not an unsupported causal claim or a false fact about the numbers themselves; it correctly identifies that population coverage is limited to completed orders within the specified date ranges, which aligns with the SQL WHERE clause used for aggregation. No evidence is missing to validate the numerical assertions."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 100601.611,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 3,
+      "actual_tables": [
+        "order_items",
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Consumer: Q2 $187,326.62; Q3 $157,817.71; decrease $29,508.91 (15.7527%).",
+          "Enterprise: Q2 $1,249,253.80; Q3 $476,056.68; decrease $773,197.12 (61.8927%).",
+          "Small Business: Q2 $596,043.34; Q3 $471,414.73; decrease $124,628.61 (20.9093%)."
+        ],
+        "follow_up_query": "Retrieve Net Merchandise Sales data for all customer segments recorded at order time to identify any additional trends beyond the top 500 rows returned by the current query.",
+        "limitations": [
+          "The analysis is limited to the three customer segments explicitly returned by the query result set.",
+          "The query returned 3 rows, below the verified automatic 500-row executor cap; the cap did not truncate this SQL result. Coverage remains limited to the submitted query's filters and joins."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) decreased in all 3 returned customer segment groups between Q2 and Q3 2026. The largest absolute change was for Enterprise (decrease $773,197.12)."
+      },
+      "case_id": "T2SQL-007",
+      "category": "historical_segmentation",
+      "columns_match": true,
+      "database_execution_ms": 38.921,
+      "difficulty": "hard",
+      "elapsed_ms": 38.921,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(o.customer_segment_at_order AS TEXT) AS customer_segment, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT customer_segment, ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd FROM sales_lines GROUP BY customer_segment ORDER BY customer_segment LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 3,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) for Q2 versus Q3 2026 broken down by customer segments recorded at order time.",
+            "top_k": 5
+          },
+          "elapsed_ms": 73.695,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    customer_segment,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY customer_segment\nORDER BY customer_segment;"
+          },
+          "elapsed_ms": 60.513,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 4736.742,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5103.383,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4543.646,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14064.405,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4243.431,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 18604.959,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4965.302,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 21053.023,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3831.818,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11977.598,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4979.764,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    customer_segment,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY customer_segment\nORDER BY customer_segment;",
+      "model_inference_ms": 98104.071,
+      "observed_columns": [
+        "customer_segment",
+        "q2_sales_usd",
+        "q3_sales_usd"
+      ],
+      "observed_row_count": 3,
+      "observed_rows_preview": [
+        {
+          "customer_segment": "consumer",
+          "q2_sales_usd": "187326.62",
+          "q3_sales_usd": "157817.71"
+        },
+        {
+          "customer_segment": "enterprise",
+          "q2_sales_usd": "1249253.80",
+          "q3_sales_usd": "476056.68"
+        },
+        {
+          "customer_segment": "small_business",
+          "q2_sales_usd": "596043.34",
+          "q3_sales_usd": "471414.73"
+        }
+      ],
+      "passed": true,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by the customer segment recorded at order time.",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 60.513,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    customer_segment,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY customer_segment\nORDER BY customer_segment;"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    customer_segment,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY customer_segment\nORDER BY customer_segment;",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    customer_segment,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY customer_segment\nORDER BY customer_segment;",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "Deterministic period-comparison checks confirmed 3 returned grouped rows. The submitted SQL has no explicit LIMIT. The automatic executor cap was 500 rows; the 3-row result was below that cap, so the cap did not truncate the result. ORDER BY sorts the grouped rows; it does not select a top-N subset. Population coverage remains limited to the submitted query's filters and joins."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 98363.327,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 6,
+      "actual_tables": [
+        "categories",
+        "order_items",
+        "orders"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Apparel: Q2 $29,038.71; Q3 $22,345.14; decrease $6,693.57 (23.0505%).",
+          "Beauty & Personal Care: Q2 $14,299.14; Q3 $9,197.92; decrease $5,101.22 (35.6750%).",
+          "Electronics: Q2 $1,533,516.05; Q3 $772,265.33; decrease $761,250.72 (49.6409%).",
+          "Home & Kitchen: Q2 $71,157.72; Q3 $63,792.84; decrease $7,364.88 (10.3501%).",
+          "Office Supplies: Q2 $301,883.76; Q3 $177,674.90; decrease $124,208.86 (41.1446%).",
+          "Sports & Outdoors: Q2 $82,728.38; Q3 $60,012.99; decrease $22,715.39 (27.4578%)."
+        ],
+        "follow_up_query": "Retrieve Net Merchandise Sales (USD) by historical product category for all available historical periods to identify if there are other categories with significant sales trends not captured in the top 500 rows of the current result set.",
+        "limitations": [
+          "The analysis is limited to the six product categories returned by the query result set (Apparel, Beauty & Personal Care, Electronics, Home & Kitchen, Office Supplies, Sports & Outdoors).",
+          "The query returned 6 rows, below the verified automatic 500-row executor cap; the cap did not truncate this SQL result. Coverage remains limited to the submitted query's filters and joins.",
+          "The analysis does not account for any potential future quarters or periods beyond Q3 2026."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) decreased in all 6 returned category groups between Q2 and Q3 2026. The largest absolute change was for Electronics (decrease $761,250.72)."
+      },
+      "case_id": "T2SQL-008",
+      "category": "dimensional_aggregation",
+      "columns_match": true,
+      "database_execution_ms": 48.888,
+      "difficulty": "hard",
+      "elapsed_ms": 48.888,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(c.category_name AS TEXT) AS category_name, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id JOIN business.categories AS c ON c.category_id = oi.category_id_at_order WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT category_name, ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd FROM sales_lines GROUP BY category_name ORDER BY category_name LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 6,
+      "expected_tables": [
+        "categories",
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) by historical product category for Q2 and Q3 2026.",
+            "top_k": 5
+          },
+          "elapsed_ms": 81.457,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        c.category_name::text AS category_name,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.categories AS c\n      ON c.category_id = oi.category_id_at_order\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    category_name,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY category_name\nORDER BY category_name;\n"
+          },
+          "elapsed_ms": 74.018,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 4744.336,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4781.205,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4705.823,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 16497.011,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5498.699,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 19502.917,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5194.768,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 34794.558,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4888.526,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14884.793,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3943.663,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        c.category_name::text AS category_name,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.categories AS c\n      ON c.category_id = oi.category_id_at_order\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    category_name,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY category_name\nORDER BY category_name;\n",
+      "model_inference_ms": 119436.299,
+      "observed_columns": [
+        "category_name",
+        "q2_sales_usd",
+        "q3_sales_usd"
+      ],
+      "observed_row_count": 6,
+      "observed_rows_preview": [
+        {
+          "category_name": "Apparel",
+          "q2_sales_usd": "29038.71",
+          "q3_sales_usd": "22345.14"
+        },
+        {
+          "category_name": "Beauty & Personal Care",
+          "q2_sales_usd": "14299.14",
+          "q3_sales_usd": "9197.92"
+        },
+        {
+          "category_name": "Electronics",
+          "q2_sales_usd": "1533516.05",
+          "q3_sales_usd": "772265.33"
+        },
+        {
+          "category_name": "Home & Kitchen",
+          "q2_sales_usd": "71157.72",
+          "q3_sales_usd": "63792.84"
+        },
+        {
+          "category_name": "Office Supplies",
+          "q2_sales_usd": "301883.76",
+          "q3_sales_usd": "177674.90"
+        },
+        {
+          "category_name": "Sports & Outdoors",
+          "q2_sales_usd": "82728.38",
+          "q3_sales_usd": "60012.99"
+        }
+      ],
+      "passed": true,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by historical product category.",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 74.018,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        c.category_name::text AS category_name,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.categories AS c\n      ON c.category_id = oi.category_id_at_order\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    category_name,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY category_name\nORDER BY category_name;\n"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        c.category_name::text AS category_name,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.categories AS c\n      ON c.category_id = oi.category_id_at_order\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    category_name,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY category_name\nORDER BY category_name;\n",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "WITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        c.category_name::text AS category_name,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.categories AS c\n      ON c.category_id = oi.category_id_at_order\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n)\nSELECT\n    category_name,\n    ROUND(SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd,\n    ROUND(SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00' THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd\nFROM sales_lines\nGROUP BY category_name\nORDER BY category_name;\n",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "Deterministic period-comparison checks confirmed 6 returned grouped rows. The submitted SQL has no explicit LIMIT. The automatic executor cap was 500 rows; the 6-row result was below that cap, so the cap did not truncate the result. ORDER BY sorts the grouped rows; it does not select a top-N subset. Population coverage remains limited to the submitted query's filters and joins."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 119750.693,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": 5,
+      "actual_tables": [
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "analyst_report": {
+        "findings": [
+          "Professional Workstation: Q2 $542,226.71; Q3 $250,163.82; decrease $292,062.89 (53.8636%).",
+          "Business Laptop: Q2 $379,397.90; Q3 $198,893.08; decrease $180,504.82 (47.5767%).",
+          "4K Monitor: Q2 $184,046.08; Q3 $60,146.95; decrease $123,899.13 (67.3196%).",
+          "Tablet Pro: Q2 $168,774.85; Q3 $95,384.57; decrease $73,390.28 (43.4841%).",
+          "Network Switch: Q2 $200,522.64; Q3 $135,701.18; decrease $64,821.46 (32.3263%)."
+        ],
+        "follow_up_query": "To identify additional drivers for these declines, one should analyze order cancellation rates, discount application patterns, or inventory turnover metrics for each product category during Q3 2026.",
+        "limitations": [
+          "The analysis is based solely on the provided SQL query results and does not include external data or market trends."
+        ],
+        "needs_more_evidence": false,
+        "summary": "Net Merchandise Sales (USD) decreased in all 5 returned product groups between Q2 and Q3 2026. The largest absolute change was for Professional Workstation (decrease $292,062.89)."
+      },
+      "case_id": "T2SQL-009",
+      "category": "top_n_analysis",
+      "columns_match": true,
+      "database_execution_ms": 40.718,
+      "difficulty": "hard",
+      "elapsed_ms": 40.718,
+      "end_to_end_passed": true,
+      "error_type": null,
+      "executed_sql": "WITH product_sales AS (SELECT CAST(p.product_name AS TEXT) AS product_name, o.order_ts, ROUND(ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount, 2) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id JOIN business.products AS p ON p.product_id = oi.product_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)), product_quarters AS (SELECT product_name, SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END) AS q2_sales_raw, SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END) AS q3_sales_raw FROM product_sales GROUP BY product_name) SELECT product_name, ROUND(q2_sales_raw, 2) AS q2_sales_usd, ROUND(q3_sales_raw, 2) AS q3_sales_usd, ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd FROM product_quarters ORDER BY change_usd ASC, product_name ASC LIMIT 5",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 5,
+      "expected_tables": [
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 136.42,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n"
+          },
+          "elapsed_ms": 96.078,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n}"
+          },
+          "elapsed_ms": 25.967,
+          "error": "PostgreSQL SQL parsing failed: Invalid expression / Unexpected token. Line 34, Col: 1.\n  ales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n\u001b[4m}\u001b[0m",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n"
+          },
+          "elapsed_ms": 64.254,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5104.186,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5797.977,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6089.256,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 16362.638,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4218.161,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 26206.43,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5783.609,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 21733.694,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3340.371,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 21684.966,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5455.102,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 20378.8,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4383.593,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 25102.134,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5653.341,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 24132.803,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5345.027,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6827.151,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4495.947,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n",
+      "model_inference_ms": 218095.186,
+      "observed_columns": [
+        "product_name",
+        "q2_sales_usd",
+        "q3_sales_usd",
+        "change_usd"
+      ],
+      "observed_row_count": 5,
+      "observed_rows_preview": [
+        {
+          "change_usd": "-292062.89",
+          "product_name": "Professional Workstation",
+          "q2_sales_usd": "542226.71",
+          "q3_sales_usd": "250163.82"
+        },
+        {
+          "change_usd": "-180504.82",
+          "product_name": "Business Laptop",
+          "q2_sales_usd": "379397.90",
+          "q3_sales_usd": "198893.08"
+        },
+        {
+          "change_usd": "-123899.13",
+          "product_name": "4K Monitor",
+          "q2_sales_usd": "184046.08",
+          "q3_sales_usd": "60146.95"
+        },
+        {
+          "change_usd": "-73390.28",
+          "product_name": "Tablet Pro",
+          "q2_sales_usd": "168774.85",
+          "q3_sales_usd": "95384.57"
+        },
+        {
+          "change_usd": "-64821.45",
+          "product_name": "Network Switch",
+          "q2_sales_usd": "200522.64",
+          "q3_sales_usd": "135701.18"
+        }
+      ],
+      "passed": true,
+      "question": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+      "result_correct": true,
+      "rows_match": true,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 96.078,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n"
+        },
+        {
+          "elapsed_ms": 25.967,
+          "error": "PostgreSQL SQL parsing failed: Invalid expression / Unexpected token. Line 34, Col: 1.\n  ales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n\u001b[4m}\u001b[0m",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n}"
+        },
+        {
+          "elapsed_ms": 64.254,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "WITH product_sales AS (\n    SELECT\n        p.product_name::text AS product_name,\n        o.order_ts,\n        ROUND(\n            ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount,\n            2\n        ) * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi ON oi.order_id = o.order_id\n    JOIN business.products AS p ON p.product_id = oi.product_id\n    WHERE o.order_status = 'completed'\n      AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n      AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n),\nproduct_quarters AS (\n    SELECT\n        product_name,\n        SUM(CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q2_sales_raw,\n        SUM(CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                 THEN net_sales_usd ELSE 0 END) AS q3_sales_raw\n    FROM product_sales\n    GROUP BY product_name\n)\nSELECT\n    product_name,\n    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\nFROM product_quarters\nORDER BY change_usd ASC, product_name ASC\nLIMIT 5;\n",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "verification_diagnostics": {
+        "approved": true,
+        "deterministic_evidence_check": true,
+        "missing_evidence": [],
+        "model_approved": true,
+        "sql_limit_provenance_valid": true,
+        "unsupported_claims": [],
+        "verification_notes": "All five products listed in the analyst report are explicitly returned by the submitted_sql with an explicit LIMIT 5. The SQL logic correctly calculates Net Merchandise Sales (USD) as defined in the question (quantity * unit_price - discount, adjusted for FX). The period definitions (Q2: Apr-Jul, Q3: Jul-Oct) match the evidence. No causal claims were made; only descriptive attribution of sales figures is present, which is permitted under the scope."
+      },
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 218700.762,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    }
+  ],
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_execution_reused_for_scoring": true,
+    "dataset_seed": 20261125,
+    "discovered_mcp_tools": [
+      "analyze_sales_decline",
+      "execute_readonly_sql",
+      "search_business_knowledge"
+    ],
+    "evaluation_scope": "full_benchmark",
+    "evaluation_type": "qwen_generated_sql",
+    "expected_rows_exposed_to_model": false,
+    "generated_at_utc": "2026-11-29T09:42:30.740856+00:00",
+    "generator_version": "0.1.0",
+    "gold_sql_exposed_to_model": false,
+    "model_name": "qwen3.5:2b-q4_K_M",
+    "model_provider": "local_ollama",
+    "selected_case_ids": [
+      "T2SQL-001",
+      "T2SQL-002",
+      "T2SQL-003",
+      "T2SQL-004",
+      "T2SQL-005",
+      "T2SQL-006",
+      "T2SQL-007",
+      "T2SQL-008",
+      "T2SQL-009"
+    ],
+    "workflow": "LangGraph -> MCP stdio -> PostgreSQL"
+  },
+  "summary": {
+    "correct_results": 9,
+    "end_to_end_pass_rate": 0.8889,
+    "end_to_end_passed_cases": 8,
+    "execution_success_rate": 1.0,
+    "execution_successes": 9,
+    "mcp_tool_call_count": 21,
+    "mcp_tool_call_counts": {
+      "execute_readonly_sql": 12,
+      "search_business_knowledge": 9
+    },
+    "mean_database_execution_ms": 40.829,
+    "mean_model_inference_call_ms": 7473.915,
+    "mean_model_inference_ms_per_case": 93839.156,
+    "mean_workflow_ms": 94265.468,
+    "model_call_count": 113,
+    "model_role_counts": {
+      "business_analyst": 11,
+      "planner": 9,
+      "schema_researcher": 9,
+      "sql_specialist": 12,
+      "supervisor": 61,
+      "verification_agent": 11
+    },
+    "pass_rate": 1.0,
+    "passed_cases": 9,
+    "result_accuracy": 1.0,
+    "result_accuracy_among_successful_executions": 1.0,
+    "sql_execution_attempts": 12,
+    "sql_generated_cases": 9,
+    "sql_generation_rate": 1.0,
+    "sql_tool_invocation_cases": 9,
+    "sql_tool_invocation_rate": 1.0,
+    "sql_validation_rejected_attempts": 1,
+    "sql_validation_rejections": 0,
+    "successful_sql_attempts": 11,
+    "table_scope_accuracy": 1.0,
+    "table_scope_matches": 9,
+    "total_cases": 9,
+    "value_level_pass_rate": 1.0,
+    "value_level_passed_cases": 9,
+    "value_match_by_position_accuracy": 1.0,
+    "value_matches_by_position": 9,
+    "workflow_completed_cases": 9,
+    "workflow_completion_rate": 1.0,
+    "workflow_success_rate": 0.8889,
+    "workflow_successes": 8
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "created_at_utc": "2026-11-25T07:44:54.183079+00:00",
+  "data_deletion_performed": false,
+  "database_row_counts": {
+    "categories": 6,
+    "customers": 700,
+    "marketing_campaigns": 8,
+    "order_items": 5670,
+    "orders": 2618,
+    "payments": 2857,
+    "products": 36,
+    "return_events": 439
+  },
+  "operation": "initial_local_postgresql_bootstrap",
+  "project": "/Users/tejalkesarkar/projects/multi-agent-ai-data-analyst",
+  "runtime": {
+    "compose_services": [
+      "db"
+    ],
+    "database_image": "pgvector/pgvector:0.8.7-pg18-bookworm",
+    "docker_client": "available",
+    "docker_context": "colima",
+    "docker_cpus": 2,
+    "docker_engine_version": "29.5.2",
+    "docker_memory_bytes": 2053578752,
+    "existing_named_volumes": 0,
+    "existing_project_containers": 0
+  },
+  "status": "success",
+  "steps": [
+    {
+      "detail": "",
+      "name": "Ruff lint",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Ruff formatting",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Automated tests",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Start PostgreSQL container",
+      "seconds": 35.54065200000332,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Apply business schema and pgvector setup",
+      "seconds": 0.34101212499808753,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Load deterministic synthetic dataset",
+      "seconds": 0.274081291994662,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Create least-privilege analytics reader",
+      "seconds": 0.09936504099459853,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Verify loaded seed integrity",
+      "seconds": 0.08518287500191946,
+      "status": "passed"
+    },
+    {
+      "detail": "",
+      "name": "Test reader permissions and denied operations",
+      "seconds": 0.3505864160033525,
+      "status": "passed"
+    }
+  ],
+  "volume_removal_performed": false
+}

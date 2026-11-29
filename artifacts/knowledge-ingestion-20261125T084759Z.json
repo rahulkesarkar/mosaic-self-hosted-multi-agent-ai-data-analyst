@@ -1,0 +1,33 @@
+{
+  "status": "success",
+  "model": "nomic-embed-text:v1.5",
+  "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimensions": 768,
+  "chunking_version": "char-window-v1-1600-160",
+  "documents_in_source_corpus": 9,
+  "documents_skipped_unchanged": 0,
+  "documents_indexed_or_updated": 9,
+  "documents_verified": 9,
+  "chunks_verified": 33,
+  "retrieval_method": "exact cosine similarity",
+  "retrieval_smoke_test": [
+    {
+      "title": "Logical business data model",
+      "source_type": "schema_reference",
+      "chunk_index": 2,
+      "cosine_distance": 0.187091
+    },
+    {
+      "title": "Database table: business.order_items",
+      "source_type": "schema_reference",
+      "chunk_index": 0,
+      "cosine_distance": 0.240957
+    },
+    {
+      "title": "Database table: business.orders",
+      "source_type": "schema_reference",
+      "chunk_index": 0,
+      "cosine_distance": 0.248718
+    }
+  ]
+}

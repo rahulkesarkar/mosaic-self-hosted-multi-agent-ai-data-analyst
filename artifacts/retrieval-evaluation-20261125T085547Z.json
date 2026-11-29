@@ -1,0 +1,154 @@
+{
+  "status": "completed",
+  "evaluation_scope": "manually labeled schema retrieval",
+  "model": "nomic-embed-text:v1.5",
+  "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimensions": 768,
+  "k": 3,
+  "case_count": 10,
+  "candidate_chunks": 12,
+  "recall_at_3": 1.0,
+  "precision_at_3": 0.4,
+  "mrr_at_3": 0.7,
+  "cases": [
+    {
+      "case_id": "customer_segments",
+      "expected_sources": [
+        "business.customers"
+      ],
+      "retrieved_sources": [
+        "business.customers",
+        "docs/data-model.md",
+        "business.orders"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "case_id": "order_lifecycle",
+      "expected_sources": [
+        "business.orders"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.orders"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "order_items",
+      "expected_sources": [
+        "business.order_items",
+        "business.products"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.order_items",
+        "business.products"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6666666666666666,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "payments",
+      "expected_sources": [
+        "business.payments"
+      ],
+      "retrieved_sources": [
+        "business.payments",
+        "docs/data-model.md",
+        "business.orders"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "case_id": "returns",
+      "expected_sources": [
+        "business.return_events"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.return_events"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "product_catalog",
+      "expected_sources": [
+        "business.products"
+      ],
+      "retrieved_sources": [
+        "business.products",
+        "docs/data-model.md",
+        "business.order_items"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "case_id": "product_categories",
+      "expected_sources": [
+        "business.categories",
+        "business.products"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.products",
+        "business.categories"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6666666666666666,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "marketing",
+      "expected_sources": [
+        "business.marketing_campaigns"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.marketing_campaigns"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "categories",
+      "expected_sources": [
+        "business.categories"
+      ],
+      "retrieved_sources": [
+        "business.products",
+        "business.categories",
+        "docs/data-model.md"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 0.5
+    },
+    {
+      "case_id": "logical_model",
+      "expected_sources": [
+        "docs/data-model.md"
+      ],
+      "retrieved_sources": [
+        "docs/data-model.md",
+        "business.customers",
+        "business.products"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank_at_3": 1.0
+    }
+  ]
+}

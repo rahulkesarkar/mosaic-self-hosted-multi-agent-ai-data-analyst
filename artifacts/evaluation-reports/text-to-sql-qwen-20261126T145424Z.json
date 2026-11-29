@@ -1,0 +1,1366 @@
+{
+  "cases": [
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "orders"
+      ],
+      "case_id": "T2SQL-001",
+      "category": "record_count",
+      "columns_match": false,
+      "database_execution_ms": 14.846,
+      "difficulty": "easy",
+      "elapsed_ms": 14.846,
+      "error_type": null,
+      "executed_sql": "SELECT COUNT(*) FROM business.orders LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "How many order records exist in the orders table?",
+            "top_k": 5
+          },
+          "elapsed_ms": 321.01,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM orders;"
+          },
+          "elapsed_ms": 34.111,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM business.orders"
+          },
+          "elapsed_ms": 18.722,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2167.262,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1527.327,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2698.736,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7743.774,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2142.145,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7110.165,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2644.274,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2242.553,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2069.909,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 8932.324,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1761.892,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4616.236,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1760.496,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) FROM orders;",
+      "model_inference_ms": 47417.093,
+      "observed_columns": [
+        "count"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "count": 2618
+        }
+      ],
+      "passed": false,
+      "question": "How many order records exist in the orders table?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 34.111,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) FROM orders;"
+        },
+        {
+          "elapsed_ms": 18.722,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT COUNT(*) FROM business.orders"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": true,
+      "sql_normalization_reason": "Qualified unqualified base tables with the business schema after validator rejection.",
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) FROM business.orders",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) FROM orders;",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "workflow_elapsed_ms": 47867.804,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-002",
+      "category": "filtered_count",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "easy",
+      "elapsed_ms": null,
+      "error_type": "QueryExecutionError",
+      "executed_sql": null,
+      "execution_error_message": "Database query failed (UndefinedColumn).",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Count the number of orders that have completed status in the period between Q2 and Q3 2026.",
+            "top_k": 5
+          },
+          "elapsed_ms": 462.002,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS completed_orders\nFROM orders o\nWHERE o.status = 'completed'\nAND EXTRACT(EPOCH FROM (o.completed_at - o.order_ts)) >= 0;\n"
+          },
+          "elapsed_ms": 17.349,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS completed_orders FROM business.orders AS o WHERE o.status = 'completed' AND o.period IN ('Q2', 'Q3') AND o.year = 2026"
+          },
+          "elapsed_ms": 26.246,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2984.519,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2783.191,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3164.185,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10190.353,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2680.195,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7903.359,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2647.549,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3360.713,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2781.752,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) AS completed_orders\nFROM orders o\nWHERE o.status = 'completed' AND o.period IN ('Q2', 'Q3') AND o.year = 2026;",
+      "model_inference_ms": 38495.816,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "How many orders have completed status?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 17.349,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) AS completed_orders\nFROM orders o\nWHERE o.status = 'completed'\nAND EXTRACT(EPOCH FROM (o.completed_at - o.order_ts)) >= 0;\n"
+        },
+        {
+          "elapsed_ms": 26.246,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders AS o WHERE o.status = 'completed' AND o.period IN ('Q2', 'Q3') AND o.year = 2026"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": true,
+      "sql_normalization_reason": "Qualified unqualified base tables with the business schema after validator rejection.",
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) AS completed_orders FROM business.orders AS o WHERE o.status = 'completed' AND o.period IN ('Q2', 'Q3') AND o.year = 2026",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) AS completed_orders\nFROM orders o\nWHERE o.status = 'completed' AND o.period IN ('Q2', 'Q3') AND o.year = 2026;",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 39073.119,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-003",
+      "category": "date_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "Exactly one non-empty SQL statement is required.",
+      "execution_success": false,
+      "expected_row_count": 8,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "How many completed orders were placed in each calendar quarter?",
+            "top_k": 5
+          },
+          "elapsed_ms": 116.267,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT quarter, COUNT(*) AS completed_orders_count \nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN marketing_campaigns m ON o.campaign_id = m.campaign_id\nWHERE o.order_status = 'completed'\n  AND EXISTS (SELECT 1 FROM marketing_campaigns mc WHERE mc.campaign_id = o.campaign_id)\nGROUP BY quarter;\n\n-- Note: The exact definition of 'quarter' is inferred from the schema constraints and standard reporting practices for TIMESTAMPTZ data. Since the specific calendar quarter logic isn't explicitly defined in the provided schema snippets, this query assumes a standard `EXTRACT(YEAR FROM o.order_ts) - EXTRACT(YEAR FROM CURRENT_DATE)` or similar logic applied by the application layer to map the order timestamp to the requested quarter buckets. If the system requires a specific function (e.g., `EXTRACT(QUARTER, o.order_ts)`), that would be added here."
+          },
+          "elapsed_ms": 36.614,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT quarter, COUNT(*) AS completed_orders_count\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE order_status = 'completed'\nGROUP BY quarter;\n\n-- Note: The specific calendar quarter definition (e.g., Q1 vs Q2) is not explicitly defined in the provided schema excerpts. This query assumes a standard 4-quarter split based on `order_ts` or requires an additional dimension table to define the exact boundaries for each quarter."
+          },
+          "elapsed_ms": 6.915,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2301.598,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2327.199,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3066.958,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10164.874,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2891.364,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 13768.597,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4367.268,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 7480.387,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2336.598,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT quarter, COUNT(*) AS completed_orders_count\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE order_status = 'completed'\nGROUP BY quarter;\n\n-- Note: The specific calendar quarter definition (e.g., Q1 vs Q2) is not explicitly defined in the provided schema excerpts. This query assumes a standard 4-quarter split based on `order_ts` or requires an additional dimension table to define the exact boundaries for each quarter.",
+      "model_inference_ms": 48704.843,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "How many completed orders were placed in each calendar quarter?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 36.614,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT quarter, COUNT(*) AS completed_orders_count \nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN marketing_campaigns m ON o.campaign_id = m.campaign_id\nWHERE o.order_status = 'completed'\n  AND EXISTS (SELECT 1 FROM marketing_campaigns mc WHERE mc.campaign_id = o.campaign_id)\nGROUP BY quarter;\n\n-- Note: The exact definition of 'quarter' is inferred from the schema constraints and standard reporting practices for TIMESTAMPTZ data. Since the specific calendar quarter logic isn't explicitly defined in the provided schema snippets, this query assumes a standard `EXTRACT(YEAR FROM o.order_ts) - EXTRACT(YEAR FROM CURRENT_DATE)` or similar logic applied by the application layer to map the order timestamp to the requested quarter buckets. If the system requires a specific function (e.g., `EXTRACT(QUARTER, o.order_ts)`), that would be added here."
+        },
+        {
+          "elapsed_ms": 6.915,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT quarter, COUNT(*) AS completed_orders_count\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE order_status = 'completed'\nGROUP BY quarter;\n\n-- Note: The specific calendar quarter definition (e.g., Q1 vs Q2) is not explicitly defined in the provided schema excerpts. This query assumes a standard 4-quarter split based on `order_ts` or requires an additional dimension table to define the exact boundaries for each quarter."
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT quarter, COUNT(*) AS completed_orders_count\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE order_status = 'completed'\nGROUP BY quarter;\n\n-- Note: The specific calendar quarter definition (e.g., Q1 vs Q2) is not explicitly defined in the provided schema excerpts. This query assumes a standard 4-quarter split based on `order_ts` or requires an additional dimension table to define the exact boundaries for each quarter.",
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT quarter, COUNT(*) AS completed_orders_count\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE order_status = 'completed'\nGROUP BY quarter;\n\n-- Note: The specific calendar quarter definition (e.g., Q1 vs Q2) is not explicitly defined in the provided schema excerpts. This query assumes a standard 4-quarter split based on `order_ts` or requires an additional dimension table to define the exact boundaries for each quarter.",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 48922.31,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-004",
+      "category": "financial_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "The workflow did not invoke execute_readonly_sql.",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q2 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 220.158,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {},
+          "elapsed_ms": 195.483,
+          "result_ok": true,
+          "success": true,
+          "tool": "analyze_sales_decline"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2690.561,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3874.604,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3354.357,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9736.693,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3059.442,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14639.33,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3804.877,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 13641.207,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2796.192,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10121.55,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3168.606,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 70887.419,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "What was Net Merchandise Sales (USD) in Q2 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "analyze_sales_decline",
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 71372.261,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-005",
+      "category": "financial_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "The workflow did not invoke execute_readonly_sql.",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 153.652,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {},
+          "elapsed_ms": 94.855,
+          "result_ok": true,
+          "success": true,
+          "tool": "analyze_sales_decline"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 3065.519,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3991.887,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4496.459,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11549.091,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3689.263,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 12163.05,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4575.891,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 20549.776,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3099.998,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11820.253,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3346.009,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 82347.196,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "What was Net Merchandise Sales (USD) in Q3 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "analyze_sales_decline",
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 82654.662,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-006",
+      "category": "financial_comparison",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "The workflow did not invoke execute_readonly_sql.",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) for Q2 versus Q3 2026, including absolute and percentage change.",
+            "top_k": 5
+          },
+          "elapsed_ms": 97.717,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {},
+          "elapsed_ms": 114.646,
+          "result_ok": true,
+          "success": true,
+          "tool": "analyze_sales_decline"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5468.258,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4755.103,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4854.656,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11855.048,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4539.119,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 24408.468,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4232.869,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 18368.075,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4704.926,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11431.282,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4353.519,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 98971.323,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD), including absolute and percentage change.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "analyze_sales_decline",
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 99236.659,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-007",
+      "category": "historical_segmentation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "The workflow did not invoke execute_readonly_sql.",
+      "execution_success": false,
+      "expected_row_count": 3,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales by customer segment for Q2 versus Q3 2026.",
+            "top_k": 5
+          },
+          "elapsed_ms": 100.779,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {},
+          "elapsed_ms": 119.484,
+          "result_ok": true,
+          "success": true,
+          "tool": "analyze_sales_decline"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 4835.289,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4647.078,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5311.756,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 18006.077,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4012.595,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 20687.337,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5422.61,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 26286.097,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5186.401,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14380.581,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4498.337,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 113274.158,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by the customer segment recorded at order time.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "analyze_sales_decline",
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 113556.529,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-008",
+      "category": "dimensional_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "QueryExecutionError",
+      "executed_sql": null,
+      "execution_error_message": "Database query failed (UndefinedColumn).",
+      "execution_success": false,
+      "expected_row_count": 6,
+      "expected_tables": [
+        "categories",
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Retrieve Net Merchandise Sales (USD) for the period of Q2 versus Q3 2026, broken down by historical product categories.",
+            "top_k": 5
+          },
+          "elapsed_ms": 375.963,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n    o.order_ts AS period_start,\n    p.product_category,\n    SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales_usd\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN campaigns c ON p.campaign_id = c.campaign_id\nWHERE o.order_ts >= '2026-01-01 00:00:00' \n  AND o.order_ts < '2027-01-01 00:00:00'\nGROUP BY o.order_ts, p.product_category\nORDER BY o.order_ts, net_merchandise_sales_usd DESC;"
+          },
+          "elapsed_ms": 21.27,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT o.order_id, p.product_category, SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales FROM business.orders AS o JOIN business.order_items AS oi ON o.order_id = oi.order_id JOIN business.products AS p ON oi.product_id = p.product_id WHERE o.order_ts >= '2026-01-01 00:00:00' AND o.order_ts < '2026-04-01 00:00:00' GROUP BY o.order_id, p.product_category"
+          },
+          "elapsed_ms": 65.472,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 6230.703,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5055.217,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4825.465,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 12570.681,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5251.373,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 17724.415,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4317.655,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9849.229,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4620.645,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT o.order_id, p.product_category, SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.order_ts >= '2026-01-01 00:00:00' AND o.order_ts < '2026-04-01 00:00:00'\nGROUP BY o.order_id, p.product_category",
+      "model_inference_ms": 70445.383,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by historical product category.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 21.27,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n    o.order_ts AS period_start,\n    p.product_category,\n    SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales_usd\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN campaigns c ON p.campaign_id = c.campaign_id\nWHERE o.order_ts >= '2026-01-01 00:00:00' \n  AND o.order_ts < '2027-01-01 00:00:00'\nGROUP BY o.order_ts, p.product_category\nORDER BY o.order_ts, net_merchandise_sales_usd DESC;"
+        },
+        {
+          "elapsed_ms": 65.472,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT o.order_id, p.product_category, SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales FROM business.orders AS o JOIN business.order_items AS oi ON o.order_id = oi.order_id JOIN business.products AS p ON oi.product_id = p.product_id WHERE o.order_ts >= '2026-01-01 00:00:00' AND o.order_ts < '2026-04-01 00:00:00' GROUP BY o.order_id, p.product_category"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": true,
+      "sql_normalization_reason": "Qualified unqualified base tables with the business schema after validator rejection.",
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT o.order_id, p.product_category, SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales FROM business.orders AS o JOIN business.order_items AS oi ON o.order_id = oi.order_id JOIN business.products AS p ON oi.product_id = p.product_id WHERE o.order_ts >= '2026-01-01 00:00:00' AND o.order_ts < '2026-04-01 00:00:00' GROUP BY o.order_id, p.product_category",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT o.order_id, p.product_category, SUM(oi.quantity * oi.unit_price * fx_rate_to_usd) AS net_merchandise_sales\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.order_ts >= '2026-01-01 00:00:00' AND o.order_ts < '2026-04-01 00:00:00'\nGROUP BY o.order_id, p.product_category",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 70987.151,
+      "workflow_error": null,
+      "workflow_error_type": null
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-009",
+      "category": "top_n_analysis",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "The workflow did not invoke execute_readonly_sql.",
+      "execution_success": false,
+      "expected_row_count": 5,
+      "expected_tables": [
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 102.171,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {},
+          "elapsed_ms": 111.24,
+          "result_ok": true,
+          "success": true,
+          "tool": "analyze_sales_decline"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5325.241,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5367.835,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5146.086,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 18657.739,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4159.47,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 13236.436,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5997.841,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 26293.755,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5182.171,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 18458.109,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5739.856,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 113564.539,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "analyze_sales_decline",
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_elapsed_ms": 113898.188,
+      "workflow_error": null,
+      "workflow_error_type": null
+    }
+  ],
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_execution_reused_for_scoring": true,
+    "dataset_seed": 20261125,
+    "discovered_mcp_tools": [
+      "analyze_sales_decline",
+      "execute_readonly_sql",
+      "search_business_knowledge"
+    ],
+    "evaluation_scope": "full_benchmark",
+    "evaluation_type": "qwen_generated_sql",
+    "expected_rows_exposed_to_model": false,
+    "generated_at_utc": "2026-11-26T15:05:52.755113+00:00",
+    "generator_version": "0.1.0",
+    "gold_sql_exposed_to_model": false,
+    "model_name": "qwen3.5:2b-q4_K_M",
+    "model_provider": "local_ollama",
+    "selected_case_ids": [
+      "T2SQL-001",
+      "T2SQL-002",
+      "T2SQL-003",
+      "T2SQL-004",
+      "T2SQL-005",
+      "T2SQL-006",
+      "T2SQL-007",
+      "T2SQL-008",
+      "T2SQL-009"
+    ],
+    "workflow": "LangGraph -> MCP stdio -> PostgreSQL"
+  },
+  "summary": {
+    "correct_results": 0,
+    "execution_success_rate": 0.1111,
+    "execution_successes": 1,
+    "mcp_tool_call_count": 22,
+    "mcp_tool_call_counts": {
+      "analyze_sales_decline": 5,
+      "execute_readonly_sql": 8,
+      "search_business_knowledge": 9
+    },
+    "mean_database_execution_ms": 14.846,
+    "mean_model_inference_call_ms": 7201.134,
+    "mean_model_inference_ms_per_case": 76011.974,
+    "mean_workflow_ms": 76396.52,
+    "model_call_count": 95,
+    "model_role_counts": {
+      "business_analyst": 6,
+      "planner": 9,
+      "schema_researcher": 9,
+      "sql_specialist": 13,
+      "supervisor": 52,
+      "verification_agent": 6
+    },
+    "pass_rate": 0.0,
+    "passed_cases": 0,
+    "result_accuracy": 0.0,
+    "result_accuracy_among_successful_executions": 0.0,
+    "sql_execution_attempts": 8,
+    "sql_generated_cases": 4,
+    "sql_generation_rate": 0.4444,
+    "sql_tool_invocation_cases": 4,
+    "sql_tool_invocation_rate": 0.4444,
+    "sql_validation_rejected_attempts": 5,
+    "sql_validation_rejections": 1,
+    "successful_sql_attempts": 1,
+    "table_scope_accuracy": 0.1111,
+    "table_scope_matches": 1,
+    "total_cases": 9,
+    "value_level_pass_rate": 0.1111,
+    "value_level_passed_cases": 1,
+    "value_match_by_position_accuracy": 0.1111,
+    "value_matches_by_position": 1
+  }
+}

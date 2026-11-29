@@ -1,0 +1,249 @@
+{
+  "cases": [
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "orders"
+      ],
+      "case_id": "T2SQL-001",
+      "category": "record_count",
+      "columns_match": false,
+      "database_execution_ms": 41.075,
+      "difficulty": "easy",
+      "elapsed_ms": 41.075,
+      "error_type": null,
+      "executed_sql": "SELECT COUNT(*) FROM business.orders LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "How many order records exist in the orders table?",
+            "top_k": 5
+          },
+          "elapsed_ms": 1001.136,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM orders;"
+          },
+          "elapsed_ms": 57.473,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM business.orders"
+          },
+          "elapsed_ms": 76.973,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5678.328,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2432.577,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2685.821,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11525.545,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2350.829,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6700.013,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2618.603,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2167.052,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2449.824,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5569.166,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2629.81,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4363.257,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1824.219,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) FROM orders;",
+      "model_inference_ms": 52995.044,
+      "observed_columns": [
+        "count"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "count": 2618
+        }
+      ],
+      "passed": false,
+      "question": "How many order records exist in the orders table?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 57.473,
+          "error": "Tables must be explicitly qualified with the 'business' schema.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) FROM orders;"
+        },
+        {
+          "elapsed_ms": 76.973,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT COUNT(*) FROM business.orders"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": true,
+      "sql_normalization_reason": "Qualified unqualified base tables with the business schema after validator rejection.",
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) FROM business.orders",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) FROM orders;",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "workflow_elapsed_ms": 54276.835,
+      "workflow_error": null,
+      "workflow_error_type": null
+    }
+  ],
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_execution_reused_for_scoring": true,
+    "dataset_seed": 20261125,
+    "discovered_mcp_tools": [
+      "analyze_sales_decline",
+      "execute_readonly_sql",
+      "search_business_knowledge"
+    ],
+    "evaluation_scope": "selected_cases_or_pilot",
+    "evaluation_type": "qwen_generated_sql",
+    "expected_rows_exposed_to_model": false,
+    "generated_at_utc": "2026-11-26T15:38:18.203044+00:00",
+    "generator_version": "0.1.0",
+    "gold_sql_exposed_to_model": false,
+    "model_name": "qwen3.5:2b-q4_K_M",
+    "model_provider": "local_ollama",
+    "selected_case_ids": [
+      "T2SQL-001"
+    ],
+    "workflow": "LangGraph -> MCP stdio -> PostgreSQL"
+  },
+  "summary": {
+    "correct_results": 0,
+    "execution_success_rate": 1.0,
+    "execution_successes": 1,
+    "mcp_tool_call_count": 3,
+    "mcp_tool_call_counts": {
+      "execute_readonly_sql": 2,
+      "search_business_knowledge": 1
+    },
+    "mean_database_execution_ms": 41.075,
+    "mean_model_inference_call_ms": 4076.542,
+    "mean_model_inference_ms_per_case": 52995.044,
+    "mean_workflow_ms": 54276.835,
+    "model_call_count": 13,
+    "model_role_counts": {
+      "business_analyst": 1,
+      "planner": 1,
+      "schema_researcher": 1,
+      "sql_specialist": 2,
+      "supervisor": 7,
+      "verification_agent": 1
+    },
+    "pass_rate": 0.0,
+    "passed_cases": 0,
+    "result_accuracy": 0.0,
+    "result_accuracy_among_successful_executions": 0.0,
+    "sql_execution_attempts": 2,
+    "sql_generated_cases": 1,
+    "sql_generation_rate": 1.0,
+    "sql_tool_invocation_cases": 1,
+    "sql_tool_invocation_rate": 1.0,
+    "sql_validation_rejected_attempts": 1,
+    "sql_validation_rejections": 0,
+    "successful_sql_attempts": 1,
+    "table_scope_accuracy": 1.0,
+    "table_scope_matches": 1,
+    "total_cases": 1,
+    "value_level_pass_rate": 1.0,
+    "value_level_passed_cases": 1,
+    "value_match_by_position_accuracy": 1.0,
+    "value_matches_by_position": 1
+  }
+}

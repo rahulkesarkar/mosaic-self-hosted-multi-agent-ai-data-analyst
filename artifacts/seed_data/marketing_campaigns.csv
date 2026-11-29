@@ -1,0 +1,9 @@
+campaign_id,campaign_name,campaign_channel,starts_at,ends_at,budget_usd
+1,2025-Q1 Paid Search Campaign,paid_search,2025-01-01T00:00:00+00:00,2025-04-01T00:00:00+00:00,23339.00
+2,2025-Q2 Paid Social Campaign,paid_social,2025-04-01T00:00:00+00:00,2025-07-01T00:00:00+00:00,16848.00
+3,2025-Q3 Email Campaign,email,2025-07-01T00:00:00+00:00,2025-10-01T00:00:00+00:00,27969.00
+4,2025-Q4 Affiliate Campaign,affiliate,2025-10-01T00:00:00+00:00,2026-01-01T00:00:00+00:00,22171.00
+5,2026-Q1 Display Campaign,display,2026-01-01T00:00:00+00:00,2026-04-01T00:00:00+00:00,16184.00
+6,2026-Q2 Paid Search Campaign,paid_search,2026-04-01T00:00:00+00:00,2026-07-01T00:00:00+00:00,13983.00
+7,2026-Q3 Paid Social Campaign,paid_social,2026-07-01T00:00:00+00:00,2026-10-01T00:00:00+00:00,9619.00
+8,2026-Q4-partial Email Campaign,email,2026-10-01T00:00:00+00:00,2026-11-26T00:00:00+00:00,13542.00

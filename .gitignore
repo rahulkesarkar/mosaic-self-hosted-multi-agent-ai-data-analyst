@@ -1,0 +1,62 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# Python packaging
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Testing and quality caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Generated local outputs
+artifacts/*
+!artifacts/seed_data/
+!artifacts/seed_data/**
+outputs/
+
+# Local temporary and rollback files
+*.tmp
+*.bak
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store[C
+
+# Local development artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage/
+.env
+.env.*
+!.env.example
+*.bak
+*.bak-*
+.DS_Store

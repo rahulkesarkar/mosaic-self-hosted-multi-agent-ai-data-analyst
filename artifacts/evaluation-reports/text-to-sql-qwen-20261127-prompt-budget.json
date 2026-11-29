@@ -1,0 +1,1307 @@
+{
+  "cases": [
+    {
+      "actual_row_count": 1,
+      "actual_tables": [
+        "orders"
+      ],
+      "case_id": "T2SQL-001",
+      "category": "record_count",
+      "columns_match": false,
+      "database_execution_ms": 8.572,
+      "difficulty": "easy",
+      "elapsed_ms": 8.572,
+      "error_type": null,
+      "executed_sql": "SELECT COUNT(*) AS total_order_records FROM business.orders LIMIT 500",
+      "execution_error_message": null,
+      "execution_success": true,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "How many order records exist in the orders table?",
+            "top_k": 5
+          },
+          "elapsed_ms": 644.466,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS total_order_records FROM business.orders;"
+          },
+          "elapsed_ms": 28.859,
+          "result_ok": true,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5300.637,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2234.642,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2786.925,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11546.002,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2348.168,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6026.908,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2214.751,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6477.421,
+          "error_type": null,
+          "role": "business_analyst",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2823.443,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5559.556,
+          "error_type": null,
+          "role": "verification_agent",
+          "success": true
+        },
+        {
+          "elapsed_ms": 1770.735,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) AS total_order_records FROM business.orders;",
+      "model_inference_ms": 49089.188,
+      "observed_columns": [
+        "total_order_records"
+      ],
+      "observed_row_count": 1,
+      "observed_rows_preview": [
+        {
+          "total_order_records": 2618
+        }
+      ],
+      "passed": false,
+      "question": "How many order records exist in the orders table?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 28.859,
+          "error": null,
+          "error_type": null,
+          "mcp_call_success": true,
+          "result_ok": true,
+          "submitted_sql": "SELECT COUNT(*) AS total_order_records FROM business.orders;"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) AS total_order_records FROM business.orders;",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT COUNT(*) AS total_order_records FROM business.orders;",
+      "tables_match": true,
+      "value_level_passed": true,
+      "value_match_by_position": true,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 49828.645,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": true
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-002",
+      "category": "filtered_count",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "easy",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 170.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m; SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'complet",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Count the number of orders that have a 'completed' status for each quarter (Q2 and Q3) in 2026.",
+            "top_k": 5
+          },
+          "elapsed_ms": 87.02,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS completed_orders_in_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');\n\nSELECT COUNT(*) AS completed_orders_in_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+          },
+          "elapsed_ms": 17.389,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 173.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;\n\nSELECT COUNT(*) AS completed_orders_in_q3_2026 FROM business.orders o WHERE o.order_status = 'com",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT COUNT(*) AS completed_orders_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'); SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+          },
+          "elapsed_ms": 30.535,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 170.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m; SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'complet",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 2625.564,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2835.67,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3053.614,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11695.169,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3100.323,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9381.774,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3378.841,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10093.917,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3137.631,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT COUNT(*) AS completed_orders_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'); SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "model_inference_ms": 49302.503,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "How many orders have completed status?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 17.389,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 173.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;\n\nSELECT COUNT(*) AS completed_orders_in_q3_2026 FROM business.orders o WHERE o.order_status = 'com",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) AS completed_orders_in_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');\n\nSELECT COUNT(*) AS completed_orders_in_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+        },
+        {
+          "elapsed_ms": 30.535,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 170.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m; SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'complet",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT COUNT(*) AS completed_orders_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'); SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT COUNT(*) AS completed_orders_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'); SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT COUNT(*) AS completed_orders_q2_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'); SELECT COUNT(*) AS completed_orders_q3_2026 FROM business.orders o WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 49485.874,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-003",
+      "category": "date_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "QueryExecutionError",
+      "executed_sql": null,
+      "execution_error_message": "Database query failed (UndefinedColumn).",
+      "execution_success": false,
+      "expected_row_count": 8,
+      "expected_tables": [
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Retrieve the count of completed orders grouped by the current calendar quarter.",
+            "top_k": 5
+          },
+          "elapsed_ms": 132.71,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;"
+          },
+          "elapsed_ms": 36.841,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "result_ok": false,
+          "sqlstate": "42703",
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;"
+          },
+          "elapsed_ms": 25.888,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "result_ok": false,
+          "sqlstate": "42703",
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 3226.233,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2532.511,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3182.791,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11450.451,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3034.123,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 9596.143,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2482.131,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 13950.97,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2578.368,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;",
+      "model_inference_ms": 52033.721,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "How many completed orders were placed in each calendar quarter?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 36.841,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;"
+        },
+        {
+          "elapsed_ms": 25.888,
+          "error": "Database query failed (UndefinedColumn).",
+          "error_type": "QueryExecutionError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;",
+      "sql_tool_called": true,
+      "sql_validation_rejected": false,
+      "submitted_sql": "SELECT \n  c.quarter AS calendar_quarter,\n  COUNT(*) AS completed_orders\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nJOIN business.categories c ON oi.category_id_at_order = c.category_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY c.quarter;",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 52284.026,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-004",
+      "category": "financial_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 330.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q2 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 157.845,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');"
+          },
+          "elapsed_ms": 11.467,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 330.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');"
+          },
+          "elapsed_ms": 6.924,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 330.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 3038.665,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4122.23,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3776.725,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10284.858,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 2879.224,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 10001.62,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3247.322,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 20267.0,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5065.416,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');",
+      "model_inference_ms": 62683.06,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "What was Net Merchandise Sales (USD) in Q2 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 11.467,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 330.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');"
+        },
+        {
+          "elapsed_ms": 6.924,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 330.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');",
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd, COUNT(*) AS total_completed_orders FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01');",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 62910.105,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-005",
+      "category": "financial_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 294.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'\u001b[4m)\u001b[0m;",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "What was Net Merchandise Sales (USD) in Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 71.961,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+          },
+          "elapsed_ms": 11.862,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 294.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+          },
+          "elapsed_ms": 6.199,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 294.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 3531.01,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4476.476,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4504.756,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14588.815,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4384.796,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11052.794,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5411.875,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 11074.172,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5622.819,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "model_inference_ms": 64647.513,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "What was Net Merchandise Sales (USD) in Q3 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 11.862,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 294.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+        },
+        {
+          "elapsed_ms": 6.199,
+          "error": "PostgreSQL SQL parsing failed: Required keyword: 'expression' missing for <class 'sqlglot.expressions.array.ArrayFilter'>. Line 1, Col: 294.\n  ERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'\u001b[4m)\u001b[0m;",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS net_merchandise_sales_usd FROM business.orders o JOIN business.order_items oi ON o.order_id = oi.order_id WHERE o.order_status = 'completed' AND FILTER(o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 64790.287,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-006",
+      "category": "financial_comparison",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "medium",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "PostgreSQL SQL parsing failed: Expecting ). Line 6, Col: 4.\n  _usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\n\u001b[4mFROM\u001b[0m business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = '",
+      "execution_success": false,
+      "expected_row_count": 1,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD), including absolute and percentage change.",
+            "top_k": 5
+          },
+          "elapsed_ms": 90.578,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n  (SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01') AS q2_nms_usd,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01') AS q3_nms_usd,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'), 0)) AS q2_pct_change,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\nAND (o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')\nOR (o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+          },
+          "elapsed_ms": 25.938,
+          "error": "PostgreSQL SQL parsing failed: Expecting ). Line 6, Col: 4.\n  _usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\n\u001b[4mFROM\u001b[0m business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = '",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5057.476,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5994.988,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4280.018,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 14098.53,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 3724.708,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 27543.746,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4785.316,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 31489.403,
+          "error_type": "AgentError",
+          "role": "sql_specialist",
+          "success": false
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 96974.185,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD), including absolute and percentage change.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 25.938,
+          "error": "PostgreSQL SQL parsing failed: Expecting ). Line 6, Col: 4.\n  _usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\n\u001b[4mFROM\u001b[0m business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = '",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n  (SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01') AS q2_nms_usd,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01') AS q3_nms_usd,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'), 0)) AS q2_pct_change,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\nAND (o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')\nOR (o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT \n  (SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01') AS q2_nms_usd,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01') AS q3_nms_usd,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01'), 0)) AS q2_pct_change,\n  ((SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01')) / NULLIF(SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) FILTER (WHERE o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01'), 0)) AS q3_pct_change\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\nAND (o.order_ts >= '2026-04-01' AND o.order_ts < '2026-07-01')\nOR (o.order_ts >= '2026-07-01' AND o.order_ts < '2026-10-01');",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": false,
+      "workflow_elapsed_ms": 97139.331,
+      "workflow_error": "Ollama returned invalid structured JSON.",
+      "workflow_error_type": "AgentError",
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-007",
+      "category": "historical_segmentation",
+      "columns_match": false,
+      "database_execution_ms": 0.0,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "AgentError: Ollama returned invalid structured JSON.",
+      "execution_success": false,
+      "expected_row_count": 3,
+      "expected_tables": [
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) between Q2 and Q3 2026, segmented by customer records at order time.",
+            "top_k": 5
+          },
+          "elapsed_ms": 99.781,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 4851.174,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5923.575,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6573.644,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 20476.942,
+          "error_type": "AgentError",
+          "role": "schema_researcher",
+          "success": false
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 37825.335,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by the customer segment recorded at order time.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": null,
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": false,
+      "workflow_elapsed_ms": 37958.075,
+      "workflow_error": "Ollama returned invalid structured JSON.",
+      "workflow_error_type": "AgentError",
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-008",
+      "category": "dimensional_aggregation",
+      "columns_match": false,
+      "database_execution_ms": null,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "SQLValidationError",
+      "executed_sql": null,
+      "execution_error_message": "Exactly one non-empty SQL statement is required.",
+      "execution_success": false,
+      "expected_row_count": 6,
+      "expected_tables": [
+        "categories",
+        "order_items",
+        "orders"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Compare Net Merchandise Sales (USD) by historical product category for Q2 versus Q3 2026.",
+            "top_k": 5
+          },
+          "elapsed_ms": 83.913,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-02'::timestamp\nGROUP BY period_label;\n"
+          },
+          "elapsed_ms": 26.988,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        },
+        {
+          "arguments": {
+            "sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-01'::timestamp\nGROUP BY period_label;"
+          },
+          "elapsed_ms": 8.584,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "result_ok": false,
+          "success": true,
+          "tool": "execute_readonly_sql"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 5220.378,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5840.63,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5818.064,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 16118.429,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4507.551,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 25379.228,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5321.042,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 24806.004,
+          "error_type": null,
+          "role": "sql_specialist",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4504.599,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        }
+      ],
+      "model_generated_sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-01'::timestamp\nGROUP BY period_label;",
+      "model_inference_ms": 97515.925,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by historical product category.",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": "execute_readonly_sql",
+      "sql_attempts": [
+        {
+          "elapsed_ms": 26.988,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-02'::timestamp\nGROUP BY period_label;\n"
+        },
+        {
+          "elapsed_ms": 8.584,
+          "error": "Exactly one non-empty SQL statement is required.",
+          "error_type": "SQLValidationError",
+          "mcp_call_success": true,
+          "result_ok": false,
+          "submitted_sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-01'::timestamp\nGROUP BY period_label;"
+        }
+      ],
+      "sql_generated": true,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 1,
+      "sql_submitted_to_mcp": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-01'::timestamp\nGROUP BY period_label;",
+      "sql_tool_called": true,
+      "sql_validation_rejected": true,
+      "submitted_sql": "SELECT \n  'Q2 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q2_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-04-01'::timestamp\n  AND o.order_ts < '2026-07-02'::timestamp\nGROUP BY period_label;\n\nSELECT \n  'Q3 2026 Net Merchandise Sales (USD)' AS period_label,\n  SUM((oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd) AS q3_sales_usd\nFROM business.orders o\nJOIN business.order_items oi ON o.order_id = oi.order_id\nWHERE o.order_status = 'completed'\n  AND o.order_ts >= '2026-07-01'::timestamp\n  AND o.order_ts < '2026-10-01'::timestamp\nGROUP BY period_label;",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": true,
+      "workflow_elapsed_ms": 97687.986,
+      "workflow_error": null,
+      "workflow_error_type": null,
+      "workflow_success": false
+    },
+    {
+      "actual_row_count": null,
+      "actual_tables": [],
+      "case_id": "T2SQL-009",
+      "category": "top_n_analysis",
+      "columns_match": false,
+      "database_execution_ms": 0.0,
+      "difficulty": "hard",
+      "elapsed_ms": null,
+      "error_type": "InvalidSQLInput",
+      "executed_sql": null,
+      "execution_error_message": "AgentError: Ollama returned invalid structured JSON.",
+      "execution_success": false,
+      "expected_row_count": 5,
+      "expected_tables": [
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "mcp_calls": [
+        {
+          "arguments": {
+            "query": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+            "top_k": 5
+          },
+          "elapsed_ms": 89.471,
+          "result_ok": true,
+          "success": true,
+          "tool": "search_business_knowledge"
+        }
+      ],
+      "model_calls": [
+        {
+          "elapsed_ms": 6292.226,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 5778.449,
+          "error_type": null,
+          "role": "planner",
+          "success": true
+        },
+        {
+          "elapsed_ms": 6299.259,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 17117.038,
+          "error_type": null,
+          "role": "schema_researcher",
+          "success": true
+        },
+        {
+          "elapsed_ms": 4794.61,
+          "error_type": null,
+          "role": "supervisor",
+          "success": true
+        },
+        {
+          "elapsed_ms": 35551.988,
+          "error_type": "AgentError",
+          "role": "sql_specialist",
+          "success": false
+        }
+      ],
+      "model_generated_sql": null,
+      "model_inference_ms": 75833.57,
+      "observed_columns": null,
+      "observed_row_count": null,
+      "observed_rows_preview": null,
+      "passed": false,
+      "question": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+      "result_correct": false,
+      "rows_match": false,
+      "selected_tool": null,
+      "sql_attempts": [],
+      "sql_generated": false,
+      "sql_normalization_applied": false,
+      "sql_normalization_reason": null,
+      "sql_repair_attempts": 0,
+      "sql_submitted_to_mcp": null,
+      "sql_tool_called": false,
+      "sql_validation_rejected": false,
+      "submitted_sql": "",
+      "tables_match": false,
+      "value_level_passed": false,
+      "value_match_by_position": false,
+      "workflow_completed": false,
+      "workflow_elapsed_ms": 75986.653,
+      "workflow_error": "Ollama returned invalid structured JSON.",
+      "workflow_error_type": "AgentError",
+      "workflow_success": false
+    }
+  ],
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_execution_reused_for_scoring": true,
+    "dataset_seed": 20261125,
+    "discovered_mcp_tools": [
+      "analyze_sales_decline",
+      "execute_readonly_sql",
+      "search_business_knowledge"
+    ],
+    "evaluation_scope": "full_benchmark",
+    "evaluation_type": "qwen_generated_sql",
+    "expected_rows_exposed_to_model": false,
+    "generated_at_utc": "2026-11-27T06:17:57.300363+00:00",
+    "generator_version": "0.1.0",
+    "gold_sql_exposed_to_model": false,
+    "model_name": "qwen3.5:2b-q4_K_M",
+    "model_provider": "local_ollama",
+    "selected_case_ids": [
+      "T2SQL-001",
+      "T2SQL-002",
+      "T2SQL-003",
+      "T2SQL-004",
+      "T2SQL-005",
+      "T2SQL-006",
+      "T2SQL-007",
+      "T2SQL-008",
+      "T2SQL-009"
+    ],
+    "workflow": "LangGraph -> MCP stdio -> PostgreSQL"
+  },
+  "summary": {
+    "correct_results": 0,
+    "execution_success_rate": 0.1111,
+    "execution_successes": 1,
+    "mcp_tool_call_count": 21,
+    "mcp_tool_call_counts": {
+      "execute_readonly_sql": 12,
+      "search_business_knowledge": 9
+    },
+    "mean_database_execution_ms": 2.857,
+    "mean_model_inference_call_ms": 7917.635,
+    "mean_model_inference_ms_per_case": 65100.556,
+    "mean_workflow_ms": 65341.22,
+    "model_call_count": 74,
+    "model_role_counts": {
+      "business_analyst": 1,
+      "planner": 9,
+      "schema_researcher": 9,
+      "sql_specialist": 14,
+      "supervisor": 40,
+      "verification_agent": 1
+    },
+    "pass_rate": 0.0,
+    "passed_cases": 0,
+    "result_accuracy": 0.0,
+    "result_accuracy_among_successful_executions": 0.0,
+    "sql_execution_attempts": 12,
+    "sql_generated_cases": 7,
+    "sql_generation_rate": 0.7778,
+    "sql_tool_invocation_cases": 7,
+    "sql_tool_invocation_rate": 0.7778,
+    "sql_validation_rejected_attempts": 9,
+    "sql_validation_rejections": 5,
+    "successful_sql_attempts": 1,
+    "table_scope_accuracy": 0.1111,
+    "table_scope_matches": 1,
+    "total_cases": 9,
+    "value_level_pass_rate": 0.1111,
+    "value_level_passed_cases": 1,
+    "value_match_by_position_accuracy": 0.1111,
+    "value_matches_by_position": 1,
+    "workflow_completed_cases": 6,
+    "workflow_completion_rate": 0.6667,
+    "workflow_success_rate": 0.1111,
+    "workflow_successes": 1
+  }
+}

@@ -1,0 +1,38 @@
+\set ON_ERROR_STOP on
+
+-- Run from the repository root after the schema migration and CSV generation:
+-- psql "$DATABASE_URL" -f database/seed/load_seed.psql
+-- This script intentionally does not TRUNCATE or DELETE existing data.
+
+BEGIN;
+
+\copy business.categories (category_id, category_name) FROM 'artifacts/seed_data/categories.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.customers (customer_id, customer_name, country_code, customer_segment, created_at) FROM 'artifacts/seed_data/customers.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.marketing_campaigns (campaign_id, campaign_name, campaign_channel, starts_at, ends_at, budget_usd) FROM 'artifacts/seed_data/marketing_campaigns.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.products (product_id, sku, product_name, category_id, is_active) FROM 'artifacts/seed_data/products.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.orders (order_id, customer_id, campaign_id, order_ts, completed_at, order_status, sales_channel, customer_segment_at_order, customer_country_at_order, currency_code, fx_rate_to_usd) FROM 'artifacts/seed_data/orders.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.order_items (order_item_id, order_id, product_id, category_id_at_order, line_number, quantity, unit_price, discount_amount, unit_cost) FROM 'artifacts/seed_data/order_items.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.payments (payment_id, order_id, payment_reference, payment_method, payment_status, amount, attempted_at, processed_at) FROM 'artifacts/seed_data/payments.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy business.return_events (return_id, order_item_id, quantity_requested, quantity_received, return_status, refund_status, reason_code, refund_amount, requested_at, received_at, refunded_at) FROM 'artifacts/seed_data/return_events.csv' WITH (FORMAT csv, HEADER true, NULL '')
+
+-- COPY inserts explicit identity values; advance each identity sequence so
+-- later ordinary INSERT statements do not collide with seeded primary keys.
+SELECT setval(pg_get_serial_sequence('business.customers', 'customer_id')::regclass, (SELECT MAX(customer_id) FROM business.customers), true);
+SELECT setval(pg_get_serial_sequence('business.categories', 'category_id')::regclass, (SELECT MAX(category_id) FROM business.categories), true);
+SELECT setval(pg_get_serial_sequence('business.products', 'product_id')::regclass, (SELECT MAX(product_id) FROM business.products), true);
+SELECT setval(pg_get_serial_sequence('business.marketing_campaigns', 'campaign_id')::regclass, (SELECT MAX(campaign_id) FROM business.marketing_campaigns), true);
+SELECT setval(pg_get_serial_sequence('business.orders', 'order_id')::regclass, (SELECT MAX(order_id) FROM business.orders), true);
+SELECT setval(pg_get_serial_sequence('business.order_items', 'order_item_id')::regclass, (SELECT MAX(order_item_id) FROM business.order_items), true);
+SELECT setval(pg_get_serial_sequence('business.payments', 'payment_id')::regclass, (SELECT MAX(payment_id) FROM business.payments), true);
+SELECT setval(pg_get_serial_sequence('business.return_events', 'return_id')::regclass, (SELECT MAX(return_id) FROM business.return_events), true);
+
+ANALYZE business.customers;
+ANALYZE business.categories;
+ANALYZE business.products;
+ANALYZE business.marketing_campaigns;
+ANALYZE business.orders;
+ANALYZE business.order_items;
+ANALYZE business.payments;
+ANALYZE business.return_events;
+
+COMMIT;

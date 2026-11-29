@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "benchmark_version": "1.0.1",
+    "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+    "database_role": "analytics_reader",
+    "dataset_seed": 20261125,
+    "evaluation_type": "gold_sql_execution",
+    "generated_at_utc": "2026-11-26T08:50:30.882230+00:00",
+    "generator_version": "0.1.0"
+  },
+  "results": {
+    "benchmark_version": "1.0.1",
+    "cases": [
+      {
+        "actual_row_count": 1,
+        "actual_tables": [
+          "orders"
+        ],
+        "case_id": "T2SQL-001",
+        "category": "record_count",
+        "columns_match": true,
+        "difficulty": "easy",
+        "elapsed_ms": 9.097,
+        "error_type": null,
+        "executed_sql": "SELECT COUNT(*) AS total_orders FROM business.orders LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 1,
+        "expected_tables": [
+          "orders"
+        ],
+        "passed": true,
+        "question": "How many order records exist in the orders table?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "SELECT COUNT(*) AS total_orders FROM business.orders",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 1,
+        "actual_tables": [
+          "orders"
+        ],
+        "case_id": "T2SQL-002",
+        "category": "filtered_count",
+        "columns_match": true,
+        "difficulty": "easy",
+        "elapsed_ms": 7.206,
+        "error_type": null,
+        "executed_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed' LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 1,
+        "expected_tables": [
+          "orders"
+        ],
+        "passed": true,
+        "question": "How many orders have completed status?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "SELECT COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed'",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 8,
+        "actual_tables": [
+          "orders"
+        ],
+        "case_id": "T2SQL-003",
+        "category": "date_aggregation",
+        "columns_match": true,
+        "difficulty": "medium",
+        "elapsed_ms": 11.127,
+        "error_type": null,
+        "executed_sql": "SELECT TO_CHAR(DATE_TRUNC('QUARTER', order_ts AT TIME ZONE 'UTC'), 'YYYY-\"Q\"Q') AS quarter, COUNT(*) AS completed_orders FROM business.orders WHERE order_status = 'completed' GROUP BY 1 ORDER BY 1 LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 8,
+        "expected_tables": [
+          "orders"
+        ],
+        "passed": true,
+        "question": "How many completed orders were placed in each calendar quarter?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\n                SELECT\n                    TO_CHAR(\n                        DATE_TRUNC('quarter', order_ts AT TIME ZONE 'UTC'),\n                        'YYYY-\"Q\"Q'\n                    ) AS quarter,\n                    COUNT(*) AS completed_orders\n                FROM business.orders\n                WHERE order_status = 'completed'\n                GROUP BY 1\n                ORDER BY 1\n            ",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 1,
+        "actual_tables": [
+          "order_items",
+          "orders"
+        ],
+        "case_id": "T2SQL-004",
+        "category": "financial_aggregation",
+        "columns_match": true,
+        "difficulty": "medium",
+        "elapsed_ms": 7.525,
+        "error_type": null,
+        "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(o.customer_segment_at_order AS TEXT) AS customer_segment, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_net_merchandise_sales_usd FROM sales_lines LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 1,
+        "expected_tables": [
+          "order_items",
+          "orders"
+        ],
+        "passed": true,
+        "question": "What was Net Merchandise Sales (USD) in Q2 2026?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\nWITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi\n      ON oi.order_id = o.order_id\n    \nWHERE o.order_status = 'completed'\n  AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n  AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n\n)\nSELECT \nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q2_net_merchandise_sales_usd FROM sales_lines",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 1,
+        "actual_tables": [
+          "order_items",
+          "orders"
+        ],
+        "case_id": "T2SQL-005",
+        "category": "financial_aggregation",
+        "columns_match": true,
+        "difficulty": "medium",
+        "elapsed_ms": 6.402,
+        "error_type": null,
+        "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(o.customer_segment_at_order AS TEXT) AS customer_segment, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_net_merchandise_sales_usd FROM sales_lines LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 1,
+        "expected_tables": [
+          "order_items",
+          "orders"
+        ],
+        "passed": true,
+        "question": "What was Net Merchandise Sales (USD) in Q3 2026?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\nWITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi\n      ON oi.order_id = o.order_id\n    \nWHERE o.order_status = 'completed'\n  AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n  AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n\n)\nSELECT \nROUND(\n    SUM(\n        CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q3_net_merchandise_sales_usd FROM sales_lines",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 1,
+        "actual_tables": [
+          "order_items",
+          "orders"
+        ],
+        "case_id": "T2SQL-006",
+        "category": "financial_comparison",
+        "columns_match": true,
+        "difficulty": "medium",
+        "elapsed_ms": 7.031,
+        "error_type": null,
+        "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(o.customer_segment_at_order AS TEXT) AS customer_segment, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd, ROUND(CAST(ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) - ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS DECIMAL), 2) AS absolute_change_usd, ROUND(CAST((ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) - ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2)) / NULLIF(ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2), 0) * 100 AS DECIMAL), 4) AS percentage_change FROM sales_lines LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 1,
+        "expected_tables": [
+          "order_items",
+          "orders"
+        ],
+        "passed": true,
+        "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD), including absolute and percentage change.",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\nWITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi\n      ON oi.order_id = o.order_id\n    \nWHERE o.order_status = 'completed'\n  AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n  AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n\n)\n\n                SELECT\n                    \nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q2_sales_usd,\n                    \nROUND(\n    SUM(\n        CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q3_sales_usd,\n                    ROUND(\n                        \nROUND(\n    SUM(\n        CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n - \nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n,\n                        2\n                    ) AS absolute_change_usd,\n                    ROUND(\n                        (\nROUND(\n    SUM(\n        CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n - \nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n)\n                        / NULLIF(\nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n, 0) * 100,\n                        4\n                    ) AS percentage_change\n                FROM sales_lines\n            ",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 3,
+        "actual_tables": [
+          "order_items",
+          "orders"
+        ],
+        "case_id": "T2SQL-007",
+        "category": "historical_segmentation",
+        "columns_match": true,
+        "difficulty": "hard",
+        "elapsed_ms": 7.574,
+        "error_type": null,
+        "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(o.customer_segment_at_order AS TEXT) AS customer_segment, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT customer_segment, ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd FROM sales_lines GROUP BY customer_segment ORDER BY customer_segment LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 3,
+        "expected_tables": [
+          "order_items",
+          "orders"
+        ],
+        "passed": true,
+        "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by the customer segment recorded at order time.",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\nWITH sales_lines AS (\n    SELECT\n        o.order_ts,\n        o.customer_segment_at_order::text AS customer_segment,\n        (oi.quantity * oi.unit_price - oi.discount_amount)\n            * o.fx_rate_to_usd AS net_sales_usd\n    FROM business.orders AS o\n    JOIN business.order_items AS oi\n      ON oi.order_id = o.order_id\n    \nWHERE o.order_status = 'completed'\n  AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n  AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n\n)\n\n                SELECT\n                    customer_segment,\n                    \nROUND(\n    SUM(\n        CASE WHEN order_ts < TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q2_sales_usd,\n                    \nROUND(\n    SUM(\n        CASE WHEN order_ts >= TIMESTAMPTZ '2026-07-01 00:00:00+00'\n             THEN net_sales_usd ELSE 0 END\n    ), 2\n)\n AS q3_sales_usd\n                FROM sales_lines\n                GROUP BY customer_segment\n                ORDER BY customer_segment\n            ",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 6,
+        "actual_tables": [
+          "categories",
+          "order_items",
+          "orders"
+        ],
+        "case_id": "T2SQL-008",
+        "category": "dimensional_aggregation",
+        "columns_match": true,
+        "difficulty": "hard",
+        "elapsed_ms": 9.025,
+        "error_type": null,
+        "executed_sql": "WITH sales_lines AS (SELECT o.order_ts, CAST(c.category_name AS TEXT) AS category_name, (oi.quantity * oi.unit_price - oi.discount_amount) * o.fx_rate_to_usd AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id JOIN business.categories AS c ON c.category_id = oi.category_id_at_order WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)) SELECT category_name, ROUND(SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q2_sales_usd, ROUND(SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END), 2) AS q3_sales_usd FROM sales_lines GROUP BY category_name ORDER BY category_name LIMIT 500",
+        "execution_success": true,
+        "expected_row_count": 6,
+        "expected_tables": [
+          "categories",
+          "order_items",
+          "orders"
+        ],
+        "passed": true,
+        "question": "Compare Q2 and Q3 2026 Net Merchandise Sales (USD) by historical product category.",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\n                WITH sales_lines AS (\n                    SELECT\n                        o.order_ts,\n                        c.category_name::text AS category_name,\n                        (oi.quantity * oi.unit_price - oi.discount_amount)\n                            * o.fx_rate_to_usd AS net_sales_usd\n                    FROM business.orders AS o\n                    JOIN business.order_items AS oi\n                      ON oi.order_id = o.order_id\n                    JOIN business.categories AS c\n                      ON c.category_id = oi.category_id_at_order\n                    \nWHERE o.order_status = 'completed'\n  AND o.order_ts >= TIMESTAMPTZ '2026-04-01 00:00:00+00'\n  AND o.order_ts < TIMESTAMPTZ '2026-10-01 00:00:00+00'\n\n                )\n                SELECT\n                    category_name,\n                    ROUND(SUM(\n                        CASE WHEN order_ts <\n                            TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                        THEN net_sales_usd ELSE 0 END\n                    ), 2) AS q2_sales_usd,\n                    ROUND(SUM(\n                        CASE WHEN order_ts >=\n                            TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                        THEN net_sales_usd ELSE 0 END\n                    ), 2) AS q3_sales_usd\n                FROM sales_lines\n                GROUP BY category_name\n                ORDER BY category_name\n            ",
+        "tables_match": true
+      },
+      {
+        "actual_row_count": 5,
+        "actual_tables": [
+          "order_items",
+          "orders",
+          "products"
+        ],
+        "case_id": "T2SQL-009",
+        "category": "top_n_analysis",
+        "columns_match": true,
+        "difficulty": "hard",
+        "elapsed_ms": 9.101,
+        "error_type": null,
+        "executed_sql": "WITH product_sales AS (SELECT CAST(p.product_name AS TEXT) AS product_name, o.order_ts, (ROUND(ROUND(oi.quantity * oi.unit_price, 2) - oi.discount_amount, 2) * o.fx_rate_to_usd) AS net_sales_usd FROM business.orders AS o JOIN business.order_items AS oi ON oi.order_id = o.order_id JOIN business.products AS p ON p.product_id = oi.product_id WHERE o.order_status = 'completed' AND o.order_ts >= CAST('2026-04-01 00:00:00+00' AS TIMESTAMPTZ) AND o.order_ts < CAST('2026-10-01 00:00:00+00' AS TIMESTAMPTZ)), product_quarters AS (SELECT product_name, SUM(CASE WHEN order_ts < CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END) AS q2_sales_raw, SUM(CASE WHEN order_ts >= CAST('2026-07-01 00:00:00+00' AS TIMESTAMPTZ) THEN net_sales_usd ELSE 0 END) AS q3_sales_raw FROM product_sales GROUP BY product_name) SELECT product_name, ROUND(q2_sales_raw, 2) AS q2_sales_usd, ROUND(q3_sales_raw, 2) AS q3_sales_usd, ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd FROM product_quarters ORDER BY change_usd ASC, product_name ASC LIMIT 5",
+        "execution_success": true,
+        "expected_row_count": 5,
+        "expected_tables": [
+          "order_items",
+          "orders",
+          "products"
+        ],
+        "passed": true,
+        "question": "Which five products had the largest absolute decline in Net Merchandise Sales (USD) from Q2 to Q3 2026?",
+        "result_correct": true,
+        "rows_match": true,
+        "submitted_sql": "\n                WITH product_sales AS (\n                    SELECT\n                        p.product_name::text AS product_name,\n                        o.order_ts,\n                        (\n                            ROUND(\n                                ROUND(oi.quantity * oi.unit_price, 2)\n                                - oi.discount_amount,\n                                2\n                            ) * o.fx_rate_to_usd\n                        ) AS net_sales_usd\n                    FROM business.orders AS o\n                    JOIN business.order_items AS oi\n                      ON oi.order_id = o.order_id\n                    JOIN business.products AS p\n                      ON p.product_id = oi.product_id\n                    WHERE o.order_status = 'completed'\n                      AND o.order_ts >=\n                          TIMESTAMPTZ '2026-04-01 00:00:00+00'\n                      AND o.order_ts <\n                          TIMESTAMPTZ '2026-10-01 00:00:00+00'\n                ),\n                product_quarters AS (\n                    SELECT\n                        product_name,\n                        SUM(\n                            CASE WHEN order_ts <\n                                TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                            THEN net_sales_usd ELSE 0 END\n                        ) AS q2_sales_raw,\n                        SUM(\n                            CASE WHEN order_ts >=\n                                TIMESTAMPTZ '2026-07-01 00:00:00+00'\n                            THEN net_sales_usd ELSE 0 END\n                        ) AS q3_sales_raw\n                    FROM product_sales\n                    GROUP BY product_name\n                )\n                SELECT\n                    product_name,\n                    ROUND(q2_sales_raw, 2) AS q2_sales_usd,\n                    ROUND(q3_sales_raw, 2) AS q3_sales_usd,\n                    ROUND(q3_sales_raw - q2_sales_raw, 2) AS change_usd\n                FROM product_quarters\n                ORDER BY change_usd ASC, product_name ASC\n                LIMIT 5\n            ",
+        "tables_match": true
+      }
+    ],
+    "dataset_seed": 20261125,
+    "summary": {
+      "correct_results": 9,
+      "execution_success_rate": 1.0,
+      "execution_successes": 9,
+      "mean_execution_ms": 8.232,
+      "pass_rate": 1.0,
+      "passed_cases": 9,
+      "result_accuracy": 1.0,
+      "table_scope_accuracy": 1.0,
+      "total_cases": 9
+    }
+  }
+}

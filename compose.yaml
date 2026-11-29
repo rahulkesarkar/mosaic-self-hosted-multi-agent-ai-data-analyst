@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm
+    platform: linux/arm64
+    container_name: multi_agent_analyst_postgres
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=20
+      - -c
+      - max_parallel_workers=0
+      - -c
+      - jit=off
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-analyst_db}
+      POSTGRES_USER: ${POSTGRES_USER:?Create a local .env file first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create a local .env file first}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      # PostgreSQL 18 changed its declared volume path and PGDATA layout.
+      - postgres_data:/var/lib/postgresql
+    shm_size: 128mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  postgres_data:
+    name: multi_agent_analyst_postgres_data

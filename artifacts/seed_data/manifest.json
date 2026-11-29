@@ -1,0 +1,32 @@
+{
+  "data_cutoff_exclusive": "2026-11-26T00:00:00+00:00",
+  "files": [
+    "customers.csv",
+    "categories.csv",
+    "products.csv",
+    "marketing_campaigns.csv",
+    "orders.csv",
+    "order_items.csv",
+    "payments.csv",
+    "return_events.csv",
+    "ground_truth.json",
+    "manifest.json"
+  ],
+  "generator_version": "0.1.0",
+  "notes": [
+    "Synthetic business data only; not representative of a real company.",
+    "Ground-truth data is for evaluation and must not be supplied to the model during benchmark questions.",
+    "Q4 2026 records cover October 1 through November 25, 2026 (exclusive end November 26 UTC)."
+  ],
+  "record_counts": {
+    "categories": 6,
+    "customers": 700,
+    "marketing_campaigns": 8,
+    "order_items": 5670,
+    "orders": 2618,
+    "payments": 2857,
+    "products": 36,
+    "return_events": 439
+  },
+  "seed": 20261125
+}

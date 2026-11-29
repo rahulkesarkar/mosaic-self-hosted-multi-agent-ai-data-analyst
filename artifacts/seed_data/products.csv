@@ -1,0 +1,37 @@
+product_id,sku,product_name,category_id,is_active
+1,CAT1-SKU001,Business Laptop,1,true
+2,CAT1-SKU002,Professional Workstation,1,true
+3,CAT1-SKU003,4K Monitor,1,true
+4,CAT1-SKU004,Network Switch,1,true
+5,CAT1-SKU005,Tablet Pro,1,true
+6,CAT1-SKU006,Wireless Headset,1,true
+7,CAT2-SKU001,Air Purifier,2,true
+8,CAT2-SKU002,Espresso Machine,2,true
+9,CAT2-SKU003,Cookware Set,2,true
+10,CAT2-SKU004,Robot Vacuum,2,true
+11,CAT2-SKU005,Air Fryer,2,true
+12,CAT2-SKU006,Smart Lighting Kit,2,true
+13,CAT3-SKU001,Ergonomic Chair,3,true
+14,CAT3-SKU002,Standing Desk,3,true
+15,CAT3-SKU003,Office Printer,3,true
+16,CAT3-SKU004,Conference Camera,3,true
+17,CAT3-SKU005,Docking Station,3,true
+18,CAT3-SKU006,Paper Supply Box,3,true
+19,CAT4-SKU001,Fitness Watch,4,true
+20,CAT4-SKU002,Treadmill,4,true
+21,CAT4-SKU003,Camping Tent,4,true
+22,CAT4-SKU004,Road Bicycle,4,true
+23,CAT4-SKU005,Yoga Mat,4,true
+24,CAT4-SKU006,Hiking Backpack,4,true
+25,CAT5-SKU001,Hair Styling Kit,5,true
+26,CAT5-SKU002,Skin Care Set,5,true
+27,CAT5-SKU003,Electric Toothbrush,5,true
+28,CAT5-SKU004,Massage Device,5,true
+29,CAT5-SKU005,Travel Grooming Kit,5,true
+30,CAT5-SKU006,Premium Fragrance,5,true
+31,CAT6-SKU001,Running Jacket,6,true
+32,CAT6-SKU002,Everyday Sneakers,6,true
+33,CAT6-SKU003,Business Shirt,6,true
+34,CAT6-SKU004,Outdoor Trousers,6,true
+35,CAT6-SKU005,Winter Coat,6,true
+36,CAT6-SKU006,Travel Backpack,6,true
