@@ -1,94 +1,106 @@
 # Demo recording and evidence capture runbook
 
-## Current status — 29 November 2026
+## Current status — 30 November 2026
 
-The public production deployment passed the authenticated all-status monthly-trend workflow. Public HTTPS health, mandatory authentication, and the production browser analysis were verified after the deployment update.
+The edited project walkthrough and 11 final PNG screenshots have been published.
 
-**Still outstanding:** the final facecam recording, original screenshots, and portfolio integration. No media is claimed as captured or included until the actual files are reviewed.
+- Portfolio case study: https://rahulkesarkar.github.io/projects/mosaic.html
+- GitHub Release: https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30
+- Direct MP4: https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4
+- Project screenshots: `artifacts/demo/screenshots/`
 
-## Recording objective
+The supplied MP4 is 9:46, 1920×1080, H.264 video with AAC audio. The SHA-256 of the original file and the staged release-upload copy matched:
+`892737ce755843082a8c3c8340aba194d215e7f51bca680b49457cd76bf0669f`.
 
-Record an authentic **8–10 minute** walkthrough of Mosaic. Explain the project motivation from Business Analyst experience, demonstrate the live application, and support engineering claims with actual execution output and saved benchmark evidence.
+The video is a GitHub Release asset rather than a file committed into Git because it is approximately 170 MB and exceeds GitHub's normal 100 MiB per-file Git limit. The screenshots are committed to this repository.
+
+## Recording objective and narrative
+
+The completed walkthrough presents an authentic 8–10 minute walkthrough of Mosaic. It explains the motivation from Business Analyst experience, demonstrates the running application, and supports engineering claims with actual workflow output and saved benchmark evidence.
 
 The dataset is synthetic. Do not imply the system was deployed at a former employer, generated measured enterprise savings, or achieved accuracy beyond the defined benchmark.
 
-## Recording sequence
+## Recorded sequence
 
-| Approx. time | Segment | What to show |
+| Approx. time | Segment | Evidence shown |
 |---|---|---|
-| 00:00–00:50 | Introduction and motivation | Facecam; project name; business-analysis workflow problem |
-| 00:50–02:00 | Live application | Authenticated production React workspace; submit the validated all-status monthly order question |
-| 02:00–03:15 | Analytical result | 23 monthly groups, 2,618 total, peak/minimum; show returned rows |
-| 03:15–04:20 | Multi-agent execution | Expand the workflow trace and show the specialist-agent progression through Finalizer |
-| 04:20–05:30 | SQL safety and provenance | Show submitted SQL and executed SQL separately; explain read-only validation and the automatic row limit |
-| 05:30–06:50 | Product/stack context | Explain the local model, LangGraph orchestration, MCP tool boundary, PostgreSQL, and application architecture at a high level |
-| 06:50–07:40 | Deterministic verification | Switch to Terminal and run the dedicated live monthly validation command below. Show its actual SQL, contract, result-reconciliation, and verifier output. |
-| 07:40–08:30 | Agent architecture | Explain Supervisor, Planner, Schema Researcher, SQL Specialist, Business Analyst, Verification Agent, and deterministic Finalizer; distinguish LLM reasoning from deterministic controls |
-| 08:30–09:15 | Evaluation | Show the nine-case benchmark JSON report and the test/lint/build evidence |
-| 09:15–09:50 | Practical value | Relate the workflow to Business Analyst work; do not claim measured time savings or former-employer deployment |
-| 09:50–10:00 | Close | Return to the app, state the project's limits, and show the project name/live URL |
+| 00:00–00:50 | Introduction and motivation | Project name and business-analysis workflow problem |
+| 00:50–02:00 | Live application | Authenticated production React workspace |
+| 02:00–03:15 | Analytical result | 23 monthly groups, 2,618 total, peak/minimum |
+| 03:15–04:20 | Multi-agent execution | Specialist-agent progression through Finalizer |
+| 04:20–05:30 | SQL safety and provenance | Submitted and executed SQL, read-only validation and automatic row limit |
+| 05:30–06:50 | Product and stack context | Local model, LangGraph orchestration, MCP boundary, PostgreSQL and application architecture |
+| 06:50–07:40 | Deterministic verification | Terminal monthly acceptance output |
+| 07:40–08:30 | Agent architecture | Six LLM-driven roles and deterministic Finalizer |
+| 08:30–09:15 | Evaluation | Nine-case benchmark and test/lint/build evidence |
+| 09:15–09:50 | Practical value | Business Analyst motivation, limitations and project close |
 
-The exact wording for each narration segment is in the recruiter walkthrough script already prepared in this conversation. The evidence commands below are aligned to this sequence.
+The final supplied MP4 is 9:46. Timings above are approximate narrative segments, not frame-accurate chapter markers.
 
-## 06:50 deterministic-verification evidence
+## Reproducing the monthly verification
 
-Run from the project root on the configured Mac:
+Run from the configured Mac project root:
 
 ```bash
 uv run python scripts/validate_monthly_trend_qwen.py
 ```
 
-This is a dedicated live acceptance script. It invokes the local Qwen model, LangGraph workflow, real stdio MCP server, and PostgreSQL. It is not an ordinary frontend question, a mock, or the nine-case benchmark. It executes the exact all-status monthly scenario described in the narration.
+This is a dedicated live acceptance script. It invokes the local Qwen model, LangGraph workflow, real stdio MCP server, and PostgreSQL. It is not a mock-only test or the nine-case benchmark.
 
-Show the actual output for:
-- The submitted and canonical SQL scope.
+Review the actual output for:
+- Submitted and canonical SQL scope.
 - The 23 returned month groups and 2,618 total.
 - Deterministic monthly contract and reconciliation checks.
 - Peak and tied-minimum calculation.
 - Verification Agent approval and SQL provenance.
 - Final acceptance status and model/MCP call trace.
 
-Only narrate checks that are actually present and passing in that run's output. Do not imply that the frontend has a dedicated page titled “Evidence Checks and Verification”; use the Terminal acceptance output for this segment.
+Only narrate checks that are actually present and passing in a given run. Do not imply that the frontend has a dedicated page titled “Evidence Checks and Verification”; use the Terminal acceptance output for those assertions.
 
-## 08:30 benchmark and test evidence
+## Reproducing benchmark and test evidence
 
-Show the saved nine-case report without rerunning the benchmark:
+Open the saved nine-case report without rerunning the model benchmark:
 
 ```bash
-python3 -m json.tool artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json | less
+python3 -m json.tool artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json > /tmp/mosaic-benchmark-report-pretty.json
+open -a TextEdit /tmp/mosaic-benchmark-report-pretty.json
 ```
 
-Press q to exit the report viewer.
-
-For a fresh test result, run:
+For a fresh backend test result:
 
 ```bash
+uv run ruff check src tests scripts
 uv run pytest -q
 ```
 
-Then run the frontend tests:
+For a fresh frontend validation:
 
 ```bash
 cd frontend
+npm run lint
 npm test
+npm run build
 ```
 
-The previously recorded release validation was 265 backend tests and 6 frontend tests. Report the actual output of any rerun; do not edit or fabricate test output for the video.
+The recorded release validation was 265 backend tests and 6 frontend tests, with Ruff, ESLint, TypeScript compilation and the Vite production build passing. Report the actual output of any rerun; do not edit or fabricate test output.
 
-## Screenshot checklist
+## Published screenshot inventory
 
-Capture actual, unedited screenshots:
+All 11 screenshots are committed under `artifacts/demo/screenshots/`:
 
-1. Authenticated production analyst workspace.
-2. Monthly trend question in the application.
-3. Final monthly result with all 23 groups and total.
-4. Submitted SQL and executed SQL/provenance.
-5. Workflow trace through Verification Agent and Finalizer.
-6. Terminal monthly acceptance output.
-7. Nine-case benchmark report showing summary metrics.
-8. Backend and frontend test output.
+1. `01-mosaic-workspace.png`
+2. `02-completed-analysis.png`
+3. `03-query-results.png`
+4. `04-generated-sql.png`
+5. `05-agent-trace.png`
+6. `06-verification-evidence.png`
+7. `07-text-to-sql-01.png`
+8. `08-text-to-sql-02.png`
+9. `09-backend-frontend-validation.png`
+10. `10-automated-test-results.png`
+11. `11-authentication-security.png`
 
-The live frontend does not currently expose every deterministic contract assertion as a separate evidence panel. Use the dedicated Terminal run for those assertions.
+The portfolio repository contains the same images under `assets/images/mosaic/`. The portfolio case study presents the video first and the screenshot gallery below it.
 
 ## Capture and privacy requirements
 
@@ -96,21 +108,15 @@ The live frontend does not currently expose every deterministic contract asserti
 - Do not record the password, browser password manager, authentication prompt contents, personal email, one-time PIN, API authorization header, or .env file.
 - Do not expose unrelated desktop content.
 - Keep browser zoom, terminal font size, and window layout consistent.
-- Preserve the original recording and unedited screenshots; make edited copies separately.
+- Preserve original recording and screenshot files; make edited copies separately.
 - Do not publish local credentials or private runtime paths.
 - The live demo is self-hosted and authentication-gated; never describe it as a guaranteed-uptime cloud service.
 
-## Storage
+## Publication layout
 
-- Video: artifacts/demo/video/
-- Screenshots: artifacts/demo/screenshots/
-- Benchmark evidence: artifacts/demo/benchmark-evidence/
+- **Video:** GitHub Release asset, linked above.
+- **Mosaic screenshots:** `artifacts/demo/screenshots/`.
+- **Benchmark report:** `artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json`.
+- **Portfolio case study:** https://rahulkesarkar.github.io/projects/mosaic.html.
 
-These directories should only receive actual reviewed capture files. Do not create placeholder screenshots or empty video files.
-
-## Publication and portfolio sequence
-
-1. Complete and review the recording and screenshots.
-2. Add only the reviewed media to the repository.
-3. Integrate the project showcase into the existing portfolio website.
-4. Resume integration remains subject to identifying and approving the correct current resume PDF.
+The portfolio page places the playable video immediately after the project title and before the technical case study and image gallery.
