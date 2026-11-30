@@ -10,6 +10,32 @@ It is built around a practical engineering principle: language models provide fl
 
 The demo is self-hosted on an Apple Silicon Mac and protected by HTTP Basic authentication. Access credentials are not published in this repository. Availability depends on the host Mac, its logged-in session, network connection, and local model/database services.
 
+
+## Demo walkthrough and visual evidence
+
+The edited **9:46** product walkthrough is published as a GitHub Release asset:
+
+- **[Watch or download the full Mosaic demo (MP4)](https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4)**
+- [Open the GitHub Release and its downloadable video asset](https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30)
+
+The screenshots below are genuine captures supplied for this release. Open any image in GitHub to inspect it at full resolution.
+
+| Evidence | Screenshot |
+|---|---|
+| Main application workspace | ![Mosaic workspace](artifacts/demo/screenshots/01-mosaic-workspace.png) |
+| Completed monthly analysis | ![Completed analysis](artifacts/demo/screenshots/02-completed-analysis.png) |
+| Query result evidence | ![Query results](artifacts/demo/screenshots/03-query-results.png) |
+| Generated SQL | ![Generated SQL](artifacts/demo/screenshots/04-generated-sql.png) |
+| Multi-agent trace | ![Agent trace](artifacts/demo/screenshots/05-agent-trace.png) |
+| Verification evidence | ![Verification evidence](artifacts/demo/screenshots/06-verification-evidence.png) |
+| Text-to-SQL benchmark — part 1 | ![Text-to-SQL benchmark part 1](artifacts/demo/screenshots/07-text-to-sql-01.png) |
+| Text-to-SQL benchmark — part 2 | ![Text-to-SQL benchmark part 2](artifacts/demo/screenshots/08-text-to-sql-02.png) |
+| Backend and frontend validation | ![Backend and frontend validation](artifacts/demo/screenshots/09-backend-frontend-validation.png) |
+| Automated test results | ![Automated test results](artifacts/demo/screenshots/10-automated-test-results.png) |
+| Authentication checks | ![Authentication checks](artifacts/demo/screenshots/11-authentication-security.png) |
+
+These captures complement the inspectable JSON benchmark report and test sources in this repository; they do not replace them.
+
 ## Current verified release snapshot — 29 November 2026
 
 | Area | Verified result |
@@ -231,4 +257,4 @@ Known operational limitations:
 
 ## Project status
 
-The authenticated public demo, core multi-agent workflow, backend/frontend test suites, nine-case benchmark, and all-status monthly verification have been validated. The final recording, actual unedited screenshots, and portfolio website integration remain outstanding.
+The authenticated public demo, core multi-agent workflow, backend/frontend test suites, nine-case benchmark, and all-status monthly verification have been validated. The edited demo video is published in the [Mosaic GitHub Release](https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30); all 11 project screenshots are committed under [artifacts/demo/screenshots](artifacts/demo/screenshots/); and the recruiter-facing case study is published on the [personal portfolio](https://rahulkesarkar.github.io/projects/mosaic.html).
