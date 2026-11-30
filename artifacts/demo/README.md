@@ -10,7 +10,7 @@ The MP4 is a GitHub Release asset rather than a Git-tracked file because it is a
 
 ## Screenshot inventory
 
-The following 11 full-resolution PNG captures are stored in `artifacts/demo/screenshots/` in this repository and mirrored under `assets/images/mosaic/` in the portfolio repository.
+The following 11 full-resolution PNG captures are stored in `artifacts/demo/screenshots/` in this repository. The portfolio case-study page references these same files directly from this repository's `main` branch; the images are not duplicated in the portfolio repository.
 
 | File | Evidence |
 |---|---|

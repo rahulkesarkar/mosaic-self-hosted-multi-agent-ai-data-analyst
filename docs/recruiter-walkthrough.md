@@ -126,7 +126,7 @@ These bullets describe the measured scope. They do not claim arbitrary-query acc
 - **GitHub Release:** https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30
 - **Recruiter-facing portfolio case study:** https://rahulkesarkar.github.io/projects/mosaic.html
 - **Mosaic repository screenshot evidence:** `artifacts/demo/screenshots/` (11 PNG files)
-- **Portfolio screenshot gallery:** `assets/images/mosaic/` (same 11 PNG files)
+- **Portfolio screenshot gallery:** the case-study page references the 11 PNG files directly from `artifacts/demo/screenshots/` in this repository; no duplicate image folder is stored in the portfolio repository.
 
 The video is a release asset rather than a Git-tracked binary. Its uploaded size is 169,851,858 bytes. The local original and staged upload had identical SHA-256 values.
 

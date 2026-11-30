@@ -224,6 +224,8 @@ npm run build
 
 The recorded release results are 265 backend tests and 6 frontend tests, with Ruff, ESLint, TypeScript compilation, and the Vite production build passing. Re-running tests on another machine produces that machine's actual result; the historical counts are not a guarantee for an untested environment.
 
+GitHub Actions runs the backend Ruff and pytest checks and the frontend ESLint, Vitest, TypeScript, and Vite production-build checks on pushes to `main` and pull requests. The workflow status is the current commit's result; the historical test counts above remain a recorded release snapshot.
+
 The dedicated live monthly verification can be run on the configured local instance:
 
 ```bash

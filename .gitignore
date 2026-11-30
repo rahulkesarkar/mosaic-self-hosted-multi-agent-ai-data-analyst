@@ -43,7 +43,7 @@ outputs/
 .ipynb_checkpoints/
 
 # macOS
-.DS_Store[C
+.DS_Store
 
 # Local development artifacts
 .venv/

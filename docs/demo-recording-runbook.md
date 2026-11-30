@@ -100,7 +100,7 @@ All 11 screenshots are committed under `artifacts/demo/screenshots/`:
 10. `10-automated-test-results.png`
 11. `11-authentication-security.png`
 
-The portfolio repository contains the same images under `assets/images/mosaic/`. The portfolio case study presents the video first and the screenshot gallery below it.
+The portfolio case-study page references the same image files directly from this repository's `main` branch; it does not keep a duplicate copy under `assets/images/mosaic/`. The case study presents the video first and the screenshot gallery below it.
 
 ## Capture and privacy requirements
 
