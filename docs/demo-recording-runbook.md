@@ -17,15 +17,16 @@ The dataset is synthetic. Do not imply the system was deployed at a former emplo
 | Approx. time | Segment | What to show |
 |---|---|---|
 | 00:00–00:50 | Introduction and motivation | Facecam; project name; business-analysis workflow problem |
-| 00:50–02:00 | Live application | Authenticated production React workspace; submit the all-status monthly order question |
+| 00:50–02:00 | Live application | Authenticated production React workspace; submit the validated all-status monthly order question |
 | 02:00–03:15 | Analytical result | 23 monthly groups, 2,618 total, peak/minimum; show returned rows |
 | 03:15–04:20 | Multi-agent execution | Expand the workflow trace and show the specialist-agent progression through Finalizer |
 | 04:20–05:30 | SQL safety and provenance | Show submitted SQL and executed SQL separately; explain read-only validation and the automatic row limit |
-| 05:30–06:50 | Architecture | Explain Supervisor, Planner, Schema Researcher, SQL Specialist, Business Analyst, Verification Agent, and deterministic Finalizer |
+| 05:30–06:50 | Product/stack context | Explain the local model, LangGraph orchestration, MCP tool boundary, PostgreSQL, and application architecture at a high level |
 | 06:50–07:40 | Deterministic verification | Switch to Terminal and run the dedicated live monthly validation command below. Show its actual SQL, contract, result-reconciliation, and verifier output. |
-| 07:40–08:30 | Architecture recap | Show the architecture documentation or the workflow view; explain why LLM reasoning is paired with deterministic controls |
+| 07:40–08:30 | Agent architecture | Explain Supervisor, Planner, Schema Researcher, SQL Specialist, Business Analyst, Verification Agent, and deterministic Finalizer; distinguish LLM reasoning from deterministic controls |
 | 08:30–09:15 | Evaluation | Show the nine-case benchmark JSON report and the test/lint/build evidence |
-| 09:15–10:00 | Practical value and close | Return to the application; explain the intended analyst workflow benefit and state limitations honestly |
+| 09:15–09:50 | Practical value | Relate the workflow to Business Analyst work; do not claim measured time savings or former-employer deployment |
+| 09:50–10:00 | Close | Return to the app, state the project's limits, and show the project name/live URL |
 
 The exact wording for each narration segment is in the recruiter walkthrough script already prepared in this conversation. The evidence commands below are aligned to this sequence.
 

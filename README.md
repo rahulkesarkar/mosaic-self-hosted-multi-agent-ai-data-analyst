@@ -173,6 +173,8 @@ Open **http://127.0.0.1:5173**. The Vite development proxy forwards /api request
 
 ### Fresh-install knowledge-index note
 
+The development instructions above prepare the business schema, synthetic records, and reader role. The clean-install RAG-index limitation below still applies: the API process may start before the knowledge store is provisioned, but analysis requests that depend on schema/business retrieval are not fully reproducible until the dedicated knowledge tables and role have been created and populated.
+
 The validated deployed instance has a populated pgvector knowledge index. The repository includes the ingestion implementation, but a fully empty database still requires the dedicated knowledge_ingester role, its private KNOWLEDGE_INGESTER_PASSWORD, and the knowledge.documents/chunks tables to be provisioned before scripts/ingest_knowledge.py can rebuild the index. Those objects are not currently created by the general analytics-reader bootstrap script. Do not treat the CSV/database setup commands above as a complete one-command rebuild of the deployed RAG index. This boundary is documented rather than hidden.
 
 ## Validation commands
