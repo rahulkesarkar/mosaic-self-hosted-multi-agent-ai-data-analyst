@@ -2,7 +2,7 @@
 set -eu
 umask 077
 
-ROOT="/Users/tejalkesarkar/projects/multi-agent-ai-data-analyst"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 STATE_DIR="$HOME/.mosaic-analyst"
 SOCKET_DIR="$STATE_DIR/run"
 SOCKET="$SOCKET_DIR/api.sock"

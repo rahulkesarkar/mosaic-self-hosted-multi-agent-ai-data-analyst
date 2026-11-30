@@ -1,8 +1,8 @@
 # Engineering Notes
 
-Incremental record of completed implementation, decisions, validation evidence
-and limitations. The ecommerce dataset is synthetic; its measurements must not
-be presented as real-company findings.
+Incremental record of implementation, decisions, validation evidence, and limitations. The ecommerce dataset is synthetic; its measurements must not be presented as real-company findings.
+
+**Reading this document:** dated sections preserve the state and open work at each historical checkpoint. Earlier statements that a later release step was pending are historical, not the current release status. The latest public acceptance record at the end of this document is authoritative for the 29 November 2026 release state.
 
 ## 2026-11-25 — SQL execution provenance and finalizer correctness
 
@@ -542,9 +542,9 @@ Report: `artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-con
 - TypeScript project compilation passed.
 - Vite 8.4.0 production build passed; 2,171 modules transformed.
 
-### Remaining release work and limitations
+### Remaining work at the local release-candidate checkpoint
 
-The local release candidate passed the recorded backend, frontend, benchmark, and live monthly checks. The existing public Tailscale Funnel deployment still needs a controlled update to this source revision and fresh external health, authentication, and browser-workflow checks. Record the final video and screenshots only after those checks pass. Portfolio integration remains outstanding.
+At this historical checkpoint, the public Tailscale Funnel deployment still required an update and fresh external checks. That work was completed in the subsequent public release acceptance record below. The remaining deliverables after public acceptance are the final recording, original screenshots, and portfolio integration.
 
 Full macOS reboot and power-loss recovery have not been tested. Availability depends on the host Mac, its logged-in session, internet connectivity, Tailscale, Colima/PostgreSQL, Ollama, MCP, and the API.
 

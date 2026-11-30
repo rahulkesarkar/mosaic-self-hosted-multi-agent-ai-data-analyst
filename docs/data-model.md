@@ -2,11 +2,11 @@
 
 - **Project:** Self-Hosted Multi-Agent AI Data Analyst
 - **Document version:** 0.4
-- **Status:** Selected logical model for initial implementation
+- **Status:** Logical model version 0.4; physical business schema and synthetic fixture implemented
 - **Database target:** PostgreSQL 18
 - **Vector extension target:** pgvector 0.8.7
 - **Business domain:** Synthetic e-commerce and online retail
-- **Implementation status:** Logical model selected; initial DDL and deterministic seed tooling prepared; database not yet provisioned
+- **Implementation status:** Eight business tables, seeded fixture, restricted analytics_reader access, and live PostgreSQL analytics have been validated in the project instance. See database/README.md and docs/engineering-notes.md for current evidence and fresh-install boundaries.
 
 ---
 
@@ -52,7 +52,7 @@ The PostgreSQL database will be named `analyst_db` and will use four logical sch
 | `knowledge` | Business definitions, SQL examples, document chunks and embeddings |
 | `app` | Application metadata and workflow persistence when implemented |
 
-This document defines the initial `business` schema. The other schemas will be designed as their corresponding components are implemented.
+This document defines the logical `business` schema. The physical bootstrap also creates the `analytics`, `knowledge`, `app`, and `extensions` namespaces. The current application uses the knowledge namespace for schema/business retrieval; the analytics and app namespaces remain available for future structures as requirements are validated.
 
 ## 4. Entities and relationships
 
@@ -632,8 +632,8 @@ These limitations are explicit and may be revised when a demonstrated analytical
 
 ---
 
-**Document status:** Selected logical data model for initial implementation, version 0.4.
+**Document status:** Logical data model version 0.4, retained as the reference design for the synthetic e-commerce schema.
 
-**Implementation status:** Initial DDL and seed tooling are prepared and locally tested without PostgreSQL. No database has been provisioned and the SQL has not yet been executed against a PostgreSQL server.
+**Implementation status:** The physical PostgreSQL 18 schema, deterministic seed fixture, restricted read-only analytics role, and live application query path have been exercised in the project environment. The reference dataset contains 2,618 orders. The deployed knowledge index contains nine source documents and 33 chunks. Fresh-clone instructions and the separate knowledge-ingestion bootstrap limitation are documented in database/README.md.
 
-**Next milestone:** Apply the reviewed physical schema, generate deterministic seed fixtures and validate the database against the documented invariants.
+**Validation boundary:** These results describe the validated local project instance. Re-run the database bootstrap and integrity checks when provisioning a different host; do not assume a fresh clone already contains a provisioned database.

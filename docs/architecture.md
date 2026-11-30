@@ -1,10 +1,12 @@
 
 # System Architecture
 
-**Project:** Self-Hosted Multi-Agent AI Data Analyst
-**Architecture version:** 0.1
-**Status:** Initial design proposal
-**Implementation status:** Architecture under development
+**Project:** Mosaic — Self-Hosted Multi-Agent AI Data Analyst
+**Architecture snapshot:** 29 November 2026
+**Status:** Core application implemented; authenticated public monthly-trend acceptance passed.
+**Runtime:** FastAPI serves the compiled React application and API; LangGraph coordinates local Ollama agents and stdio MCP tools; PostgreSQL 18/pgvector remains on the self-hosted Mac.
+
+> This document contains both the as-built architecture and dated design/implementation notes. Where an older section describes a capability as planned, interpret it as the state at that historical checkpoint. The current release snapshot and acceptance evidence are recorded below and in docs/engineering-notes.md.
 
 ---
 
@@ -55,7 +57,7 @@ The system is designed around the following objectives:
 
 ### 3.1 Local-first execution
 
-The initial system will run locally on an Apple Silicon Mac.
+The validated system runs locally on an Apple Silicon Mac. The public HTTPS endpoint is an authenticated tunnel to the self-hosted application; inference and database execution remain on the host.
 
 Development constraints:
 
@@ -971,8 +973,8 @@ The Finalizer renders the reconciled analysis rather than truncating the report 
 - Nine-case Text-to-SQL benchmark: 9/9 end-to-end.
 - Frontend: 6 tests passed; ESLint, TypeScript, and Vite production build passed.
 
-### Release boundary
+### Public release acceptance — 29 November 2026
 
-These results validate the local release candidate. The existing public self-hosted deployment still requires a controlled update to this source revision and fresh external checks of HTTPS health, mandatory authentication, and an authenticated browser workflow before final recording.
+The updated public production frontend completed the all-status monthly-order workflow. It returned 23 monthly groups from January 2025 through November 2026, reconciled to 2,618 orders, identified June 2026 (220) as the peak and March/April 2025 (71 each) as the minimum tie, and completed all 12 workflow events through Finalizer. Deterministic contract checks passed, independent model review was approved, SQL provenance was validated, and unsupported claims and missing evidence were both empty.
 
-The service depends on the host Mac and its local model, database, MCP, API, and network services. Full operating-system reboot and power-loss recovery have not been demonstrated.
+The public API's HTTPS health check returned HTTP 200, authentication remained required, and unauthenticated analysis returned HTTP 401. The application remains self-hosted and depends on the Mac, logged-in session, network, Tailscale Funnel, Colima/PostgreSQL, Ollama, MCP, and API. Full operating-system reboot and power-loss recovery have not been demonstrated. Final recording, screenshots, and portfolio integration remain outstanding.

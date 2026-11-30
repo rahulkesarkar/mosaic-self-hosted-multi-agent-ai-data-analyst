@@ -1,436 +1,232 @@
+# Mosaic — Self-Hosted Multi-Agent AI Data Analyst
 
-# Self-Hosted Multi-Agent AI Data Analyst
+Mosaic is a local-first, self-hosted analytics application that turns natural-language business questions into read-only SQL, executes the analysis against PostgreSQL, and returns evidence-backed findings with SQL provenance and an auditable agent trace.
 
-A local-first, self-hosted AI data analyst that translates natural-language business questions into validated SQL and evidence-backed business insights.
+It is built around a practical engineering principle: language models provide flexible reasoning, while independently enforced controls validate SQL scope, execution provenance, and evidence before an answer is approved.
 
-## Project Objective
+## Live demonstration
 
-Build an end-to-end agentic analytics system that can:
+**[Open the Mosaic application](https://mosaic-analyst-demo.tail54a501.ts.net)**
 
-1. Understand business questions.
-2. Plan multi-step analytical investigations.
-3. Retrieve database schemas and business definitions.
-4. Generate SQL using a locally hosted language model.
-5. Validate SQL independently before execution.
-6. Execute queries against a controlled analytical database.
-7. Verify analytical results and explanations.
-8. Generate visualizations and structured findings.
+The demo is self-hosted on an Apple Silicon Mac and protected by HTTP Basic authentication. Access credentials are not published in this repository. Availability depends on the host Mac, its logged-in session, network connection, and local model/database services.
 
-## Engineering Principles
+## Current verified release snapshot — 29 November 2026
 
-- Local-first development with a strict ₹0 budget.
-- Read-only database access for analytical queries.
-- SQL validation independent of LLM instructions.
-- Reproducible environments and dependency locking.
-- Automated testing and measurable evaluation.
-- Traceable results and honest performance reporting.
-- Incremental technical documentation.
+| Area | Verified result |
+|---|---:|
+| Qwen Text-to-SQL benchmark | **9/9 end-to-end cases passed** |
+| SQL generation / execution / result accuracy / value accuracy / table scope / workflow completion | **9/9 each** |
+| Model calls across benchmark | 99 |
+| MCP tool calls across benchmark | 18 |
+| Mean end-to-end workflow duration | 77.877 seconds per case |
+| Mean model inference duration | 7.045 seconds per model call |
+| Mean database execution duration | 39.998 ms per case |
+| Backend regression suite | **265 passed** |
+| Frontend test suite | **6 passed** |
+| Ruff / ESLint / TypeScript / production build | Passed |
+| Live all-status monthly trend | 23 groups; 2,618 orders reconciled |
+| Public production browser acceptance | Passed |
 
-## Implemented Core Technology Stack
+The nine-case benchmark is recorded in **artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json**. It evaluates a defined set of questions on a synthetic dataset, using the local Qwen model and the recorded Mac runtime. These results are not a claim of 100% accuracy on arbitrary business questions, schemas, or production workloads.
 
-| Area | Technology |
+### Live monthly-trend acceptance
+
+A separate live Qwen + LangGraph + MCP stdio + PostgreSQL run verified an all-status monthly order-count request:
+
+- 23 monthly groups from January 2025 through November 2026.
+- 2,618 orders reconciled across all returned groups.
+- Peak: June 2026, 220 orders.
+- Minimum: March and April 2025, tied at 71 orders.
+- No status or date predicate in the submitted SQL.
+- Deterministic monthly contract passed; independent model review approved; SQL provenance validated.
+- Zero unsupported claims, zero missing evidence items, and all 12 workflow events completed through the Finalizer.
+
+The public production frontend subsequently completed the same monthly workflow and returned the same reconciled result.
+
+## What Mosaic does
+
+1. Accepts a natural-language analytical question.
+2. Plans the investigation and retrieves schema/business context.
+3. Generates SQL with a locally hosted language model.
+4. Validates the SQL independently before execution.
+5. Executes through a restricted PostgreSQL reader role using an MCP tool.
+6. Interprets the returned rows and records supporting evidence.
+7. Checks the analysis with deterministic contracts and an independent Verification Agent.
+8. Builds the final response from verified workflow state.
+
+## Agent architecture
+
+LangGraph coordinates six LLM-driven roles and a deterministic Finalizer:
+
+| Component | Responsibility |
 |---|---|
-| Language | Python 3.12 |
-| Environment management | uv |
-| API | Planned — not yet implemented (FastAPI) |
+| Supervisor | Routes work between specialists and controls bounded workflow progression |
+| Planner | Converts the question into a structured analytical plan |
+| Schema Researcher | Retrieves database schema and business context |
+| SQL Specialist | Produces analytical SQL for validation and execution |
+| Business Analyst | Interprets database results and states limitations |
+| Verification Agent | Independently checks claims, evidence, result structure, and SQL provenance |
+| Finalizer | Constructs the response from verified workflow state; it is not a seventh LLM role |
+
+The MCP server exposes controlled tools for business-knowledge retrieval, read-only SQL execution, and the sales-analysis workflow.
+
+## Safety and evidence controls
+
+- **SQL parsing and policy:** SQLGlot parses and validates submitted SQL before it reaches PostgreSQL.
+- **Database least privilege:** analytical queries use the dedicated analytics_reader role, not the database bootstrap administrator.
+- **Read-only execution:** PostgreSQL role privileges and transaction settings provide database-side enforcement in addition to application validation.
+- **Execution limits:** the executor enforces a statement timeout and a maximum returned-row limit of 500.
+- **SQL provenance:** the system preserves submitted SQL separately from executed SQL, and records whether a LIMIT was explicit or applied by the executor.
+- **Fail-closed verification:** missing or contradictory execution evidence prevents approval.
+- **Deterministic monthly contract:** the explicit all-status monthly order-count request is narrowly recognized; the contract rejects status/date predicates and extra grouping dimensions, validates monthly keys and counts, reconciles the total, and derives extrema from validated rows. A model approval cannot override a failed deterministic contract.
+- **Production authentication:** the public API requires HTTP Basic authentication over HTTPS.
+- **Bounded admission:** the API permits one analysis at a time; a concurrent analysis request is rejected rather than queued without bound.
+
+The deterministic monthly contract is intentionally narrow. It does not imply that every possible natural-language request has a bespoke deterministic contract.
+
+## Technology stack
+
+| Layer | Technology |
+|---|---|
+| Language/runtime | Python 3.12 |
+| Dependency management | uv |
 | Agent orchestration | LangGraph |
-| Local inference | Ollama |
-| Local inference model | Qwen3.5 2B Q4_K_M |
-| Database | PostgreSQL |
-| Vector retrieval | pgvector with Nomic embeddings |
+| Local inference | Ollama — Qwen3.5 2B Q4_K_M |
+| Tool protocol | MCP over stdio |
+| Database | PostgreSQL 18 |
+| Vector retrieval | pgvector 0.8.7; Nomic embedding model |
+| Database access | SQLAlchemy, Psycopg |
 | SQL validation | SQLGlot |
-| Agent tool integration | MCP |
-| Testing | pytest |
-| Code quality | Ruff |
+| API | FastAPI |
+| Frontend | React 19, TypeScript, Vite 8 |
+| Testing/quality | pytest, Vitest, Ruff, ESLint, TypeScript |
 
-The technology stack above describes the implemented core runtime and explicitly identifies planned components. The checklist below distinguishes verified capabilities from remaining work.
+The dataset is synthetic e-commerce data generated with seed **20261125**. The reference database contains 2,618 orders, of which 2,429 are completed. No real-company or customer data is represented.
 
-## Current Implementation Status
+## Repository layout
 
-- [x] Git repository initialized.
-- [x] Python 3.12.16 environment established.
-- [x] Dependency lockfile created.
-- [x] pytest and Ruff installed and configured.
-- [x] Initial package-import test passed.
-- [x] Initial Qwen3.5 SQL-generation test passed.
-- [x] JSON Schema structured-output test passed.
-- [x] Simulated native tool-calling round trip passed.
-- [x] PostgreSQL and pgvector infrastructure.
-- [x] Synthetic business database and benchmark dataset.
-- [x] Read-only Text-to-SQL execution path with SQLGlot validation and execution provenance.
-- [x] LangGraph multi-agent workflow.
-- [x] MCP server and database tools.
-- [x] Analytical verification agent and deterministic evidence checks.
+- **src/** — API, agent workflow, SQL safety, database access, MCP tools, retrieval, and synthetic-data generation.
+- **frontend/** — React analyst workspace and frontend tests.
+- **database/** — PostgreSQL DDL, seed loader, and database instructions.
+- **artifacts/seed_data/** — versioned synthetic CSV fixture and evaluator-only ground truth.
+- **artifacts/evaluation-reports/** — benchmark and validation reports.
+- **scripts/** — setup, validation, live workflow, and deployment helpers.
+- **tests/** — backend unit, integration-contract, security, and workflow tests.
+- **docs/** — architecture, data model, engineering decisions, test evidence, recruiter walkthrough, and recording runbook.
 
-- [ ] Interactive analytical visualization.
-- [x] Schema-retrieval evaluation baseline.
+## Local development setup
 
-- [x] Structured agent and tool execution tracing.
+### Prerequisites
 
-- [ ] Broader Text-to-SQL evaluation and production operational observability.
-- [x] Real local Qwen, LangGraph, MCP and PostgreSQL acceptance workflow.
+The verified deployment target is an Apple Silicon Mac. A fresh environment needs Python 3.12, uv, Node.js/npm, Homebrew, Ollama, and the local Docker/Compose runtime supplied through Colima. The project does not require a paid model API.
 
-- [ ] Final demonstration and case study.
+### Clone and install dependencies
 
-
-## As-built Agent Architecture
-
-The implemented workflow uses a LangGraph StateGraph with six LLM-driven roles and an evidence-based Finalizer.
-
-| Agent | Responsibility |
-|---|---|
-| Supervisor | Conditional routing, handoffs and workflow progression |
-| Planner | Breaks business questions into investigation plans |
-| Schema Researcher | Retrieves schema and business definitions |
-| SQL Specialist | Generates analytical SQL |
-| Business Analyst | Interprets query results without inventing unsupported causes |
-| Verification Agent | Independently checks claims, evidence, result structure and SQL provenance |
-| Finalizer | Constructs the response from verified execution evidence |
-
-The Finalizer is a graph node, not a seventh LLM role. The Supervisor coordinates specialist transitions and bounded investigation or retry loops.
-
-## MCP and Knowledge Retrieval
-
-The local MCP server exposes three tools:
-
-- `search_business_knowledge`
-- `execute_readonly_sql`
-- `analyze_sales_decline`
-
-The knowledge corpus contains nine documents and 33 chunks. It uses 768-dimensional Nomic embeddings stored in pgvector.
-
-Initial schema-retrieval evaluation across ten questions:
-
-| Metric | Result |
-|---|---:|
-| Recall@3 | 1.00 |
-| Precision@3 | 0.40 |
-| MRR@3 | 0.70 |
-
-These are retrieval-baseline measurements, not end-to-end Text-to-SQL accuracy.
-
-
-## SQL Security and Execution Provenance
-
-Model-generated SQL is treated as untrusted input. It must pass independent SQLGlot parsing and validation before reaching PostgreSQL. The analytical connection uses a restricted reader role, with database-side execution controls.
-
-The executor preserves four independent fields:
-
-- `submitted_sql`: original SQL generated by the SQL Specialist.
-- `executed_sql`: validated SQL sent to PostgreSQL.
-- `sql_has_explicit_limit`: whether the submitted SQL contained an explicit LIMIT.
-- `applied_row_limit`: enforced result-row cap.
-
-The maximum result-row limit is 500. An automatically appended `LIMIT 500` limits returned rows; it does not limit source records counted by an aggregate `COUNT(*)` query.
-
-The Verification Agent checks provenance deterministically and fails closed when evidence is missing or contradictory. It also checks execution success, result structure and the independent model review. The Finalizer reports submitted and executed SQL separately and constructs general SQL results from execution evidence.
-
-See [Engineering Decision 0011](docs/engineering-decisions/0011-sql-execution-provenance.md).
-
-## Verified Results — November 26, 2026
-
-**Automated validation**
-
-- Full test suite: **155 passed**.
-- LangGraph workflow tests: **15 passed**.
-- Repository-wide Ruff lint and formatting checks passed; 72 files were already formatted.
-
-**Live MCP and PostgreSQL**
-
-- All three MCP tools discovered.
-- Three knowledge documents retrieved.
-- Read-only SQL returned **2,618 orders**.
-- Unsafe SQL was rejected without changing database state.
-- Four sales-analysis reconciliation checks passed.
-
-**Real Qwen end-to-end acceptance**
-
-The local `qwen3.5:2b-q4_K_M` model completed the LangGraph workflow using the real MCP stdio subprocess and local PostgreSQL.
-
-- All six LLM roles participated.
-- Knowledge retrieval and read-only SQL execution used real MCP calls.
-- Submitted SQL contained no explicit LIMIT; executed SQL contained the automatic `LIMIT 500`.
-- Independent SQL provenance validation passed.
-- PostgreSQL returned one aggregate row containing **2,618**.
-- The Verification Agent approved the result and deterministic evidence checks passed.
-- The Finalizer retained the query-scope limitations.
-
-Acceptance result: `LIVE QWEN LANGGRAPH + MCP + POSTGRESQL: PASS`.
-
-This is end-to-end evidence for the tested aggregate-count question, not a general Text-to-SQL accuracy benchmark. The database is synthetic; these are not real-company findings.
-
-
-### Gold SQL execution benchmark v1.0.1
-
-The initial nine-case gold SQL benchmark was executed against the local PostgreSQL database using the restricted `analytics_reader` role.
-
-**Final benchmark results:**
-
-| Metric | Result |
-|---|---:|
-| Benchmark cases | 9 |
-| SQL execution success | 100% |
-| Result accuracy | 100% |
-| Table-scope accuracy | 100% |
-| Overall pass rate | 100% |
-| Mean database execution time | 8.232 ms |
-
-All nine cases passed, including record counts, filtered counts, financial aggregation, financial comparison, historical segmentation, dimensional aggregation and Top-N analysis.
-
-**Rounding discrepancy investigation**
-
-The initial benchmark version 1.0.0 passed eight of nine cases. T2SQL-009 executed successfully but differed from the expected Network Switch change by one cent.
-
-Investigation identified inconsistent rounding order. The synthetic generator calculates the change from raw quarterly aggregates and rounds the final difference. The original gold SQL subtracted independently rounded quarterly display values.
-
-Benchmark version 1.0.1 now preserves raw quarterly aggregates for change calculation, rounds displayed quarterly values independently and rounds the final change. The original ground truth and synthetic dataset were not modified. Exact decimal comparison remains enforced.
-
-The corrected benchmark passed all nine cases:
-
-`GOLD SQL VALIDATION: PASS`
-
-Report: `artifacts/evaluation-reports/text-to-sql-gold-20261126T085030Z.json`
-
-**Interpretation:** This is gold SQL execution and result-validation accuracy for nine predefined queries against synthetic dataset seed `20261125`. It does not measure Qwen-generated SQL accuracy, broad Text-to-SQL generalization or production performance. The 8.232 ms figure is the mean database execution time from this benchmark run, not model inference latency.
-
-## Qwen-generated SQL reproducibility pilot — 2026-11-27
-
-The initial nine-case Qwen-generated SQL baseline recorded **0/9 strict passes**. That historical report remains preserved.
-
-A subsequent T2SQL-001 comparison exposed output-alias inconsistency: both runs returned 2618, but only the run using `total_orders` passed the exact output-column comparison. The evaluator was not weakened.
-
-General-SQL generation by the SQL Specialist now uses Ollama `temperature=0.0` and `seed=42`. Other agent roles retain their previous generation defaults. The change includes validated generation options, updated tracing wrappers, and regression tests. Gold SQL and expected result rows remain evaluator-only.
-
-**Live reproducibility evidence**
-
-Model: `qwen3.5:2b-q4_K_M`
-Benchmark: `1.0.1`
-Dataset seed: `20261125`
-
-| Measurement | Result |
-|---|---:|
-| Independent live runs | 3 |
-| Strict passes | **3/3** |
-| Identical generated SQL | 3/3 |
-| Exact columns, values and table scope | 3/3 |
-| Model calls per workflow | 11 |
-| Mean workflow time | 42.57 s |
-| Mean database execution time | 27.01 ms |
-
-All three generated:
-
-`SELECT COUNT(*) AS total_orders FROM business.orders;`
-
-All returned `total_orders = 2618`.
-
-Reports:
-- `artifacts/evaluation-reports/text-to-sql-qwen-20261126T185913Z.json`
-- `artifacts/evaluation-reports/text-to-sql-qwen-20261126T185955Z.json`
-- `artifacts/evaluation-reports/text-to-sql-qwen-20261126T190041Z.json`
-
-This establishes repeatability for one question, one synthetic dataset seed, one model build, and one local runtime. It does not establish broad Text-to-SQL accuracy or production readiness. The full nine-case Qwen-generated SQL benchmark remains pending.
-
-## Remaining Work and Limitations
-
-The project remains under active development. Not yet claimed as complete:
-
-- Broad Text-to-SQL accuracy benchmarking across diverse questions.
-- Comprehensive ambiguous-question and adversarial failure-mode evaluation.
-- Interactive analytical visualization and a complete dashboard.
-- A validated FastAPI application interface.
-- Durable checkpoint persistence across process restarts; current checkpointing is in-memory.
-- Production-grade telemetry, deployment and multi-user operations.
-- Broad latency, throughput and memory benchmarks.
-
-## Resume-Oriented Project Summary
-
-- Built a local six-role agentic Text-to-SQL workflow using Qwen3.5, LangGraph, MCP and PostgreSQL, combining SQLGlot validation, read-only execution and independent evidence verification; passed real end-to-end acceptance against a 2,618-record synthetic orders table.
-- Implemented auditable SQL execution provenance separating model-submitted and executed statements, with deterministic row-limit verification, fail-closed evidence checks and a repository-wide regression suite of 189 passing tests.
-
-These bullets describe the verified scope. A successful single-query run must not be interpreted as broad accuracy or production readiness.
-
-## Development Setup
-
-Required Python version: 3.12.16
-
-Install dependencies:
-
-```bash
+\`\`\`bash
+git clone https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst.git
+cd mosaic-self-hosted-multi-agent-ai-data-analyst
 uv sync
-```
+npm ci --prefix frontend
+\`\`\`
 
-Run automated tests:
+### Prepare PostgreSQL
 
-```bash
-uv run pytest
-```
+The repository includes the deterministic seed CSV files, so a separate data-generation step is not required for the reference fixture.
 
-Run linting:
+\`\`\`bash
+bash scripts/install_local_container_tools.sh
+uv run python scripts/create_local_env.py
+bash scripts/start_database.sh
+bash scripts/apply_database_schema.sh
+bash scripts/load_synthetic_seed.sh
+bash scripts/create_analytics_reader.sh
+bash scripts/test_analytics_reader_permissions.sh
+\`\`\`
 
-```bash
-uv run ruff check .
-```
+The environment-creation script generates private local PostgreSQL credentials in .env and refuses to overwrite an existing file. Keep .env out of version control.
 
-Check formatting:
+### Install local models
 
-```bash
-uv run ruff format --check .
-```
+With Ollama installed and running:
 
-## Resource and Deployment Constraints
+\`\`\`bash
+ollama pull qwen3.5:2b-q4_K_M
+ollama pull nomic-embed-text:v1.5
+\`\`\`
 
-Development targets an Apple Silicon Mac with 8 GB unified memory and a strict ₹0 budget.
+### Run the API and frontend in development
 
-The initial system will run locally. No paid APIs, cloud inference services, or paid infrastructure are part of the development plan.
+Start the API in one terminal from the repository root:
 
-## Project Status
+\`\`\`bash
+APP_ENV=development APP_AUTH_REQUIRED=false uv run uvicorn multi_agent_ai_data_analyst.api:app --host 127.0.0.1 --port 51368
+\`\`\`
 
-Under active development.
+Start the Vite development server in a second terminal:
 
-Features, benchmark results and performance claims will be documented only after implementation and verification.
+\`\`\`bash
+cd frontend
+npm run dev
+\`\`\`
 
-## Bounded SQL validation recovery
+Open **http://127.0.0.1:5173**. The Vite development proxy forwards /api requests to the loopback API on port 51368. Development mode above deliberately binds to loopback and disables application authentication; do not expose this development server to an untrusted network. The public deployment uses a separate authenticated production configuration.
 
-The Text-to-SQL workflow now has a bounded recovery path for SQL rejected by the database validator. Planner output is prevented from sending SQL text to schema retrieval, the SQL Specialist is explicitly instructed to qualify base tables with the approved `business` schema, and one validator-specific repair attempt receives the exact rejection feedback.
+### Fresh-install knowledge-index note
 
-A query rejected before execution does not proceed to business analysis or verification as though result evidence existed. If the repair attempt also fails, the workflow returns an explicit failure and withholds business findings. The read-only SQL validator and database execution controls remain unchanged.
+The validated deployed instance has a populated pgvector knowledge index. The repository includes the ingestion implementation, but a fully empty database still requires the dedicated knowledge_ingester role, its private KNOWLEDGE_INGESTER_PASSWORD, and the knowledge.documents/chunks tables to be provisioned before scripts/ingest_knowledge.py can rebuild the index. Those objects are not currently created by the general analytics-reader bootstrap script. Do not treat the CSV/database setup commands above as a complete one-command rebuild of the deployed RAG index. This boundary is documented rather than hidden.
 
-The initial live Qwen pilot exposed this issue: the model repeatedly submitted `SELECT COUNT(*) FROM orders;`, which the validator correctly rejected because the table was not schema-qualified. That pilot did not produce a successful database result and is not evidence of Qwen SQL accuracy.
+## Validation commands
 
-**Implementation validation (2026-11-27):** 189 repository tests passed; Ruff formatting and lint, Python compilation, and `git diff --check` passed. Three independent live T2SQL-001 runs subsequently passed strict evaluation. This remains single-question evidence, not broad Text-to-SQL accuracy.
-## Current Benchmark Snapshot — 2026-11-28
+From the repository root:
 
-The local Qwen Text-to-SQL benchmark (version 1.0.1, dataset seed 20261125) passed all nine cases.
+\`\`\`bash
+uv run ruff check src tests scripts
+uv run pytest -q
+\`\`\`
 
-| Metric | Result |
-|---|---:|
-| SQL generated | 9/9 |
-| Successful SQL executions | 9/9 |
-| Correct result values and rows | 9/9 |
-| Table-scope matches | 9/9 |
-| Completed agent workflows | 9/9 |
-| Independent verifier approvals | 9/9 |
-| End-to-end pass rate | 100% |
-| Repository tests | 229 passed |
+For the frontend:
 
-Model: qwen3.5:2b-q4_K_M, running locally through Ollama.
+\`\`\`bash
+cd frontend
+npm ci
+npm run lint
+npm test
+npm run build
+\`\`\`
 
-Measured performance in the final run:
-- 99 model calls across nine cases, 11 per case.
-- Mean model inference per call: 6,695.998 ms.
-- Mean workflow duration: 74,014.719 ms.
-- Mean database execution duration: 46.823 ms.
+The recorded release results are 265 backend tests and 6 frontend tests, with Ruff, ESLint, TypeScript compilation, and the Vite production build passing. Re-running tests on another machine produces that machine's actual result; the historical counts are not a guarantee for an untested environment.
 
-### Updated resume-oriented project summary
+The dedicated live monthly verification can be run on the configured local instance:
 
-- Built a self-hosted six-role agentic Text-to-SQL system using Qwen3.5, LangGraph, MCP and PostgreSQL; achieved 9/9 correct results and 9/9 end-to-end verifier-approved workflows across a nine-case benchmark.
-- Implemented SQLGlot validation, auditable SQL execution provenance, least-privilege read-only execution, bounded recovery, deterministic financial calculations and independent evidence verification; validated with 229 passing repository tests.
+\`\`\`bash
+uv run python scripts/validate_monthly_trend_qwen.py
+\`\`\`
 
-These results apply to the defined benchmark, synthetic dataset seed, model and local runtime. They do not establish arbitrary-query accuracy or production readiness.
+This command invokes the local model, LangGraph workflow, stdio MCP server, and PostgreSQL. It is not a mock-only test and may take substantially longer than the unit suite.
 
-### Reproducibility
+## Deployment model and limitations
 
-Run the full local Qwen benchmark:
+The public demonstration is self-hosted. FastAPI serves the compiled React frontend and API from the same origin. A macOS user LaunchAgent supervises the API through a private Unix socket, and Tailscale Funnel provides HTTPS ingress. PostgreSQL and Ollama remain on the host Mac.
 
-    uv run python scripts/evaluate_text_to_sql_qwen.py --output artifacts/evaluation-reports/my-qwen-evaluation.json
+Known operational limitations:
 
-Final accepted report: `artifacts/evaluation-reports/text-to-sql-qwen-final-end-to-end-20261128.json`.
+- The host Mac must remain powered, awake, logged in, and connected.
+- Full macOS reboot and power-loss recovery have not been demonstrated.
+- This is not a replicated cloud service and has no uptime guarantee.
+- One analysis runs at a time; local inference latency dominates database execution time.
+- The benchmark covers nine defined questions and one synthetic seed, not arbitrary schemas or adversarial production traffic.
+- The clean-install path for rebuilding the separate pgvector knowledge index still requires dedicated role/table provisioning, as noted above.
 
-### Remaining product milestones
+## Documentation
 
-The overall product remains under development. Required work includes comprehensive ambiguous-question and adversarial evaluation, an interactive dashboard, a validated FastAPI interface, durable checkpoint persistence, production telemetry, multi-user operations, broader resource benchmarks, accessible deployment under the ₹0 budget, and integration into the existing portfolio website.
+- [Architecture](docs/architecture.md)
+- [Data model](docs/data-model.md)
+- [Database setup](database/README.md)
+- [Engineering notes and validation history](docs/engineering-notes.md)
+- [Engineering decisions](docs/engineering-decisions/)
+- [Recruiter walkthrough and case study](docs/recruiter-walkthrough.md)
+- [Demo recording and evidence runbook](docs/demo-recording-runbook.md)
 
-## Production application milestone
+## Project status
 
-The React production build is served directly by FastAPI. The application uses same-origin API requests in production and retains a separate local Vite development configuration. Production frontend routes and static assets are covered by backend regression tests.
-
-A real browser analysis completed against the local PostgreSQL database: 2,618 order records. The UI displayed submitted and executed SQL, findings, limitations, deterministic evidence approval, independent verifier approval, and all 12 execution-trace events through the Finalizer.
-
-Validation: 241 Python tests passed; four React tests passed; Ruff, ESLint, TypeScript, and the Vite production build passed. External HTTPS access and portfolio integration remain outstanding.
-
-## External HTTPS demonstration
-
-Validated the production React application through a Cloudflare Quick Tunnel with email One-Time PIN authentication. An externally authenticated browser request completed a real analysis against the locally hosted PostgreSQL database and returned 2,618 business.orders records. The response included the submitted and executed SQL, findings, limitations, and approved deterministic and independent verification evidence.
-
-The current Quick Tunnel is temporary and restricted to its configured email recipient list. It requires the Mac, local application runtime, and tunnel process to remain online. The temporary tunnel URL is intentionally not recorded as a permanent project URL. Additional infrastructure spending: ₹0.
-
-## Deployment hardening milestone
-
-Added bounded analysis admission: a second request arriving while local inference is occupied receives HTTP 429 with a Retry-After header. Added baseline HTTP security headers. Regression tests cover both behaviors.
-
-Latest validation: 243 Python tests passed; four React tests passed; Ruff, ESLint, TypeScript, and Vite production build passed. The application remains self-hosted on the Mac and externally reachable through a temporary email-restricted Cloudflare Quick Tunnel. This is not a guaranteed-uptime cloud deployment.
-
-## 2026-11-28 - Verified benchmark and API evidence
-
-- Benchmark report: `artifacts/evaluation-reports/text-to-sql-qwen-final-end-to-end-verifier-diagnostics-20261128.json`
-- Qwen 3.5 2B Q4_K_M: 9/9 SQL-correct cases and 9/9 end-to-end passes.
-- All nine saved cases include bounded verifier diagnostics; 99 model calls and 18 MCP calls are recorded.
-- FastAPI exposes the multi-agent workflow through health and analysis endpoints. A live COUNT(*) request returned 2,618 and passed deterministic aggregate-count verification.
-- Validation: Ruff passed and 246 automated tests passed.
-- Public deployment and frontend integration remain in progress.
-
-## Browser integration validation — 2026-11-28
-
-The live React application has been connected to FastAPI and tested in a real browser.
-
-- Automatic SQL mode and General SQL mode both completed the order-count workflow.
-- Both returned 2,618 order records with independent verification approved.
-- The interface displays the business summary, findings, limitations, returned data, submitted SQL, executed SQL, and 12-event agent trace.
-- The automatic executor `LIMIT 500` is correctly distinguished from the source rows evaluated by `COUNT(*)`.
-- Validation evidence: 246 backend tests passed; 5 frontend tests passed; Ruff, ESLint, TypeScript, and the Vite production build passed.
-
-**Release status:** local browser integration is validated. Secure public deployment, responsive review, final demo recording, screenshots, and portfolio integration remain outstanding. The inference and database runtime are self-hosted and require the Mac and its services to remain available.
-
-## Authentication and production-mode verification
-
-Production-mode authentication has been implemented and tested locally. The FastAPI service requires APP_AUTH_REQUIRED=true in production, validates HTTP Basic credentials against a salted PBKDF2-HMAC-SHA256 hash, and protects analysis requests. The React frontend includes a login flow and sends credentials only with protected requests.
-
-A separate production-mode API instance was tested on loopback port 51369 while the existing local instance remained untouched. Unauthenticated analysis was rejected with HTTP 401. An authenticated browser workflow completed and displayed a verified, unfiltered COUNT(*) result of 2,618 rows in business.orders, the SQL, the aggregate result row, limitations, verification evidence, and all 12 workflow events.
-
-Validation at this milestone: 250 backend tests passed; Ruff passed; 6 frontend tests passed; ESLint passed; the TypeScript and Vite production build passed.
-
-Public deployment is not yet complete. The running system depends on the Mac-hosted Ollama, PostgreSQL, and MCP services. A public HTTPS tunnel, external-browser verification, operational uptime checks, demo recording, and portfolio integration remain release milestones. Do not expose the API over plain HTTP or disable production authentication.
-
-<!-- deployment-recovery-2026-11-29 -->
-## Runtime supervision and recovery
-
-The public application runs on a self-hosted macOS environment. Its FastAPI service is supervised by a user LaunchAgent with automatic restart enabled. The startup script waits for PostgreSQL health and the local Ollama endpoint before starting the API. The API serves through a Unix socket under the user home directory, with restricted parent-directory permissions.
-
-Colima is registered through Homebrew Services. PostgreSQL uses the `unless-stopped` restart policy. Tailscale Funnel forwards public HTTPS traffic to the managed API socket.
-
-A controlled API restart was tested. The LaunchAgent returned to running state, local health recovered, authentication remained mandatory, unauthenticated analysis continued to return HTTP 401, and public HTTPS health recovered. The user also confirmed external access from an iPhone over mobile data.
-
-This is a self-hosted deployment. A full Mac reboot and power-loss recovery have not yet been tested. Availability depends on the host Mac, its logged-in user session, internet connectivity, and local AI and database services.
-
-## Release-candidate validation — 29 November 2026
-
-### Text-to-SQL evaluation
-
-The final nine-case Qwen benchmark passed 9/9 end-to-end. SQL generation, SQL tool invocation, execution, result accuracy, value-level accuracy, table-scope accuracy, and workflow completion each passed 9/9. There were zero SQL validation rejections.
-
-- 99 model calls and 18 MCP calls across the benchmark.
-- Mean workflow duration: 77,876.504 ms per case.
-- Mean model inference: 7,045.047 ms per call.
-- Mean database execution: 39.998 ms per case.
-- Report: `artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json`.
-
-### Live all-status monthly trend
-
-A separate live run used local Qwen, LangGraph, the real stdio MCP server, and PostgreSQL. It validated an unfiltered monthly aggregation over `business.orders`.
-
-The query returned 23 monthly groups from January 2025 through November 2026, reconciling to 2,618 orders. June 2026 was the peak at 220; March and April 2025 tied for the minimum at 71.
-
-SQL scope, provenance, monthly evidence, deterministic checks, and independent Verification Agent approval all passed. The workflow used 11 model calls, two MCP calls, one SQL execution, and no retry.
-
-### Automated validation
-
-- Backend: 265 pytest tests passed.
-- Frontend: 6 Vitest tests passed.
-- Ruff, ESLint, and TypeScript compilation passed.
-- Vite 8.4.0 production build passed.
-
-### Release status
-
-The local release candidate passed these validation checks. The existing public self-hosted deployment still needs a controlled update to this source revision and fresh external verification before the final demo recording.
-
-The video, screenshots, and portfolio integration remain outstanding. Full macOS reboot and power-loss recovery have not been tested. The application depends on the host Mac and its local model, database, MCP, API, and network services.
+The authenticated public demo, core multi-agent workflow, backend/frontend test suites, nine-case benchmark, and all-status monthly verification have been validated. The final recording, actual unedited screenshots, and portfolio website integration remain outstanding.
