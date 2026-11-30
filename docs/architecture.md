@@ -977,4 +977,11 @@ The Finalizer renders the reconciled analysis rather than truncating the report 
 
 The updated public production frontend completed the all-status monthly-order workflow. It returned 23 monthly groups from January 2025 through November 2026, reconciled to 2,618 orders, identified June 2026 (220) as the peak and March/April 2025 (71 each) as the minimum tie, and completed all 12 workflow events through Finalizer. Deterministic contract checks passed, independent model review was approved, SQL provenance was validated, and unsupported claims and missing evidence were both empty.
 
-The public API's HTTPS health check returned HTTP 200, authentication remained required, and unauthenticated analysis returned HTTP 401. The application remains self-hosted and depends on the Mac, logged-in session, network, Tailscale Funnel, Colima/PostgreSQL, Ollama, MCP, and API. Full operating-system reboot and power-loss recovery have not been demonstrated. Final recording, screenshots, and portfolio integration remain outstanding.
+The public API's HTTPS health check returned HTTP 200, authentication remained required, and unauthenticated analysis returned HTTP 401. The application remains self-hosted and depends on the Mac, logged-in session, network, Tailscale Funnel, Colima/PostgreSQL, Ollama, MCP, and API. Full operating-system reboot and power-loss recovery have not been demonstrated. At the 29 November acceptance checkpoint, the final media and portfolio integration were still pending; those items were published on 30 November 2026 (see the media publication record below).
+
+
+### Demo media and portfolio publication — 30 November 2026
+
+The edited 9:46 H.264/AAC walkthrough was uploaded as the `mosaic-final-demo.mp4` asset in the [Mosaic demo release](https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30). The local original and staged upload had matching SHA-256 value `892737ce755843082a8c3c8340aba194d215e7f51bca680b49457cd76bf0669f`.
+
+Eleven PNG evidence screenshots are committed under `artifacts/demo/screenshots/`. The same 11 images are published in the personal portfolio repository. The recruiter-facing [Mosaic case study](https://rahulkesarkar.github.io/projects/mosaic.html) presents the video first, followed by the system story, benchmark results, operational limitations and screenshot gallery.
