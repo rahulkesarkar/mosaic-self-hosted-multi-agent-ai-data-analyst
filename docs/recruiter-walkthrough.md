@@ -1,6 +1,6 @@
 # Mosaic — Recruiter Walkthrough and Engineering Case Study
 
-**Status:** Core application and benchmark validated; authenticated public self-hosted demonstration accepted on 29 November 2026. Final recording, screenshots, and portfolio integration remain outstanding.
+**Status — 30 November 2026:** Core application and benchmark validated; authenticated public self-hosted demonstration accepted on 29 November 2026. The edited 9:46 walkthrough, 11 screenshots, GitHub README evidence gallery, and portfolio case study are published.
 
 ## Executive summary
 
@@ -120,11 +120,19 @@ Useful review paths:
 
 These bullets describe the measured scope. They do not claim arbitrary-query accuracy, enterprise deployment, or measured business ROI.
 
-## Remaining work
+## Published demo media and portfolio
 
-- Record the planned 8–10 minute facecam and application walkthrough.
-- Capture and review original, unedited screenshots.
-- Integrate the project showcase into the existing portfolio website.
-- Validate full Mac reboot and power-loss recovery if stronger operational availability claims are needed.
+- **Edited 9:46 walkthrough:** https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4
+- **GitHub Release:** https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30
+- **Recruiter-facing portfolio case study:** https://rahulkesarkar.github.io/projects/mosaic.html
+- **Mosaic repository screenshot evidence:** `artifacts/demo/screenshots/` (11 PNG files)
+- **Portfolio screenshot gallery:** `assets/images/mosaic/` (same 11 PNG files)
 
-No screenshots or video are included yet; the repository must not imply that the final media has already been captured.
+The video is a release asset rather than a Git-tracked binary. Its uploaded size is 169,851,858 bytes. The local original and staged upload had identical SHA-256 values.
+
+## Remaining operational validation
+
+- Validate full macOS reboot and power-loss recovery if stronger operational availability claims are needed.
+- Keep the demo's self-hosted availability and access constraints explicit. The host Mac, logged-in session, network, Tailscale Funnel, PostgreSQL, Ollama and API must remain available.
+
+The published media and portfolio page are now part of the project evidence; no claim of guaranteed uptime or arbitrary-query accuracy is made.
