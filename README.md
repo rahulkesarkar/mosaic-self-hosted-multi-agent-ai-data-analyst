@@ -122,18 +122,18 @@ The verified deployment target is an Apple Silicon Mac. A fresh environment need
 
 ### Clone and install dependencies
 
-\`\`\`bash
+```bash
 git clone https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst.git
 cd mosaic-self-hosted-multi-agent-ai-data-analyst
 uv sync
 npm ci --prefix frontend
-\`\`\`
+```
 
 ### Prepare PostgreSQL
 
 The repository includes the deterministic seed CSV files, so a separate data-generation step is not required for the reference fixture.
 
-\`\`\`bash
+```bash
 bash scripts/install_local_container_tools.sh
 uv run python scripts/create_local_env.py
 bash scripts/start_database.sh
@@ -141,7 +141,7 @@ bash scripts/apply_database_schema.sh
 bash scripts/load_synthetic_seed.sh
 bash scripts/create_analytics_reader.sh
 bash scripts/test_analytics_reader_permissions.sh
-\`\`\`
+```
 
 The environment-creation script generates private local PostgreSQL credentials in .env and refuses to overwrite an existing file. Keep .env out of version control.
 
@@ -149,25 +149,25 @@ The environment-creation script generates private local PostgreSQL credentials i
 
 With Ollama installed and running:
 
-\`\`\`bash
+```bash
 ollama pull qwen3.5:2b-q4_K_M
 ollama pull nomic-embed-text:v1.5
-\`\`\`
+```
 
 ### Run the API and frontend in development
 
 Start the API in one terminal from the repository root:
 
-\`\`\`bash
+```bash
 APP_ENV=development APP_AUTH_REQUIRED=false uv run uvicorn multi_agent_ai_data_analyst.api:app --host 127.0.0.1 --port 51368
-\`\`\`
+```
 
 Start the Vite development server in a second terminal:
 
-\`\`\`bash
+```bash
 cd frontend
 npm run dev
-\`\`\`
+```
 
 Open **http://127.0.0.1:5173**. The Vite development proxy forwards /api requests to the loopback API on port 51368. Development mode above deliberately binds to loopback and disables application authentication; do not expose this development server to an untrusted network. The public deployment uses a separate authenticated production configuration.
 
@@ -181,28 +181,28 @@ The validated deployed instance has a populated pgvector knowledge index. The re
 
 From the repository root:
 
-\`\`\`bash
+```bash
 uv run ruff check src tests scripts
 uv run pytest -q
-\`\`\`
+```
 
 For the frontend:
 
-\`\`\`bash
+```bash
 cd frontend
 npm ci
 npm run lint
 npm test
 npm run build
-\`\`\`
+```
 
 The recorded release results are 265 backend tests and 6 frontend tests, with Ruff, ESLint, TypeScript compilation, and the Vite production build passing. Re-running tests on another machine produces that machine's actual result; the historical counts are not a guarantee for an untested environment.
 
 The dedicated live monthly verification can be run on the configured local instance:
 
-\`\`\`bash
+```bash
 uv run python scripts/validate_monthly_trend_qwen.py
-\`\`\`
+```
 
 This command invokes the local model, LangGraph workflow, stdio MCP server, and PostgreSQL. It is not a mock-only test and may take substantially longer than the unit suite.
 

@@ -22,28 +22,28 @@ Prerequisites: Apple Silicon macOS, Homebrew, Python 3.12, uv, Docker CLI/Compos
 
 Install the local container tools if missing:
 
-\`\`\`bash
+```bash
 bash scripts/install_local_container_tools.sh
-\`\`\`
+```
 
 Synchronize the Python environment and create private database credentials:
 
-\`\`\`bash
+```bash
 uv sync
 uv run python scripts/create_local_env.py
-\`\`\`
+```
 
 The environment script creates .env with mode 0600, generates distinct bootstrap and reader passwords, does not print secrets, and refuses to overwrite an existing .env.
 
 Start PostgreSQL, apply the initial DDL, load the committed synthetic CSV files, create the restricted reader role, and run the negative permission tests:
 
-\`\`\`bash
+```bash
 bash scripts/start_database.sh
 bash scripts/apply_database_schema.sh
 bash scripts/load_synthetic_seed.sh
 bash scripts/create_analytics_reader.sh
 bash scripts/test_analytics_reader_permissions.sh
-\`\`\`
+```
 
 The schema wrapper refuses to apply initial DDL when business tables already exist. The seed loader is transactional and does not truncate or delete existing data; duplicate keys cause it to fail. Do not use docker compose down -v as routine troubleshooting because it deletes the persistent database volume.
 
@@ -53,10 +53,10 @@ The committed reference CSV fixture is in artifacts/seed_data/. To generate a ne
 
 With Ollama installed and running:
 
-\`\`\`bash
+```bash
 ollama pull qwen3.5:2b-q4_K_M
 ollama pull nomic-embed-text:v1.5
-\`\`\`
+```
 
 The Qwen model is used for local reasoning and SQL generation. The Nomic model produces the 768-dimensional embeddings used by the knowledge retrieval implementation.
 
@@ -70,10 +70,10 @@ Do not substitute the analytics_reader password or use the application reader ro
 
 After loading the fixture, run:
 
-\`\`\`bash
+```bash
 bash scripts/verify_seed_integrity.sh
 bash scripts/test_analytics_reader_permissions.sh
-\`\`\`
+```
 
 The integrity validator checks order-item presence, successful-payment coverage for completed orders, payment chronology and state, return quantities and refunds, campaign attribution, customer chronology, and the exclusive event-time cutoff. It also prints loaded row counts and Q2/Q3 reporting summaries.
 

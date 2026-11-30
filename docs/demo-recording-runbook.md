@@ -34,9 +34,9 @@ The exact wording for each narration segment is in the recruiter walkthrough scr
 
 Run from the project root on the configured Mac:
 
-\`\`\`bash
+```bash
 uv run python scripts/validate_monthly_trend_qwen.py
-\`\`\`
+```
 
 This is a dedicated live acceptance script. It invokes the local Qwen model, LangGraph workflow, real stdio MCP server, and PostgreSQL. It is not an ordinary frontend question, a mock, or the nine-case benchmark. It executes the exact all-status monthly scenario described in the narration.
 
@@ -54,24 +54,24 @@ Only narrate checks that are actually present and passing in that run's output. 
 
 Show the saved nine-case report without rerunning the benchmark:
 
-\`\`\`bash
+```bash
 python3 -m json.tool artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json | less
-\`\`\`
+```
 
 Press q to exit the report viewer.
 
 For a fresh test result, run:
 
-\`\`\`bash
+```bash
 uv run pytest -q
-\`\`\`
+```
 
 Then run the frontend tests:
 
-\`\`\`bash
+```bash
 cd frontend
 npm test
-\`\`\`
+```
 
 The previously recorded release validation was 265 backend tests and 6 frontend tests. Report the actual output of any rerun; do not edit or fabricate test output for the video.
 
