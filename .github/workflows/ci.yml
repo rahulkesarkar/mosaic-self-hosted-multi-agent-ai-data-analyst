@@ -16,8 +16,29 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend quality and tests
+    name: Backend quality, database integration, and tests
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_DB: analyst_db
+      POSTGRES_USER: analyst_admin
+      POSTGRES_PASSWORD: ci-admin-password
+      ANALYTICS_READER_PASSWORD: ci-reader-password
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_PORT: "54329"
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg18-bookworm
+        env:
+          POSTGRES_DB: analyst_db
+          POSTGRES_USER: analyst_admin
+          POSTGRES_PASSWORD: ci-admin-password
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U analyst_admin -d analyst_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,6 +58,33 @@ jobs:
 
       - name: Run Ruff
         run: uv run ruff check src tests scripts
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Create isolated CI database environment
+        run: |
+          umask 077
+          printf '%s\n' \
+            'POSTGRES_DB=analyst_db' \
+            'POSTGRES_USER=analyst_admin' \
+            'POSTGRES_PASSWORD=ci-admin-password' \
+            'ANALYTICS_READER_PASSWORD=ci-reader-password' \
+            'DATABASE_HOST=127.0.0.1' \
+            'DATABASE_PORT=54329' > .env
+
+      - name: Provision schema, seed, and restricted reader
+        run: |
+          bash scripts/apply_database_schema.sh
+          bash scripts/load_synthetic_seed.sh
+          bash scripts/create_analytics_reader.sh
+
+      - name: Verify seed integrity and reader permissions
+        run: |
+          bash scripts/verify_seed_integrity.sh
+          bash scripts/test_analytics_reader_permissions.sh
 
       - name: Run backend tests
         run: uv run pytest -q

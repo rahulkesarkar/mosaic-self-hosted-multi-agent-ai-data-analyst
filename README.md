@@ -224,7 +224,7 @@ npm run build
 
 The recorded release results are 265 backend tests and 6 frontend tests, with Ruff, ESLint, TypeScript compilation, and the Vite production build passing. Re-running tests on another machine produces that machine's actual result; the historical counts are not a guarantee for an untested environment.
 
-GitHub Actions runs the backend Ruff and pytest checks and the frontend ESLint, Vitest, TypeScript, and Vite production-build checks on pushes to `main` and pull requests. The workflow status is the current commit's result; the historical test counts above remain a recorded release snapshot.
+GitHub Actions runs Ruff and the full backend pytest suite against a temporary PostgreSQL 18/pgvector service. The backend job provisions the committed business schema and synthetic seed, creates the restricted analytics_reader role, verifies seed integrity and database permissions, and then runs tests. A separate frontend job runs ESLint, Vitest, TypeScript compilation, and the Vite production build. These checks run on pushes to `main` and pull requests. The workflow does not validate Ollama inference or the availability of the self-hosted public tunnel.
 
 The dedicated live monthly verification can be run on the configured local instance:
 
